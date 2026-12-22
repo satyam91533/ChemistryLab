@@ -55,3 +55,19 @@ function renderReactions(){byId("reactionList").innerHTML=reactionConcepts.map(r
 function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();showOrgan();packStatus();updateScore();showQuestion()}
 byId("language").onclick=()=>{lang=lang==="en"?"hi":"en";write("chemLang",lang);applyLanguage()};
 byId("compoundCount").textContent=chemicals.length;applyLanguage();
+
+/* Additional classroom calculators (mathematical only). */
+byId("calcNormality").onclick=()=>{
+ const m=Number(byId("normalM").value),n=Number(byId("normalN").value);
+ byId("normalityResult").textContent=byId("normalM").value!==""&&byId("normalN").value!==""&&Number.isFinite(m)&&Number.isFinite(n)&&m>=0&&Number.isInteger(n)&&n>0?(m*n).toPrecision(6)+" N":tr("Enter a nonnegative molarity and positive integer n-factor.","सही मोलरता और धनात्मक पूर्णांक n-factor भरें।");
+};
+byId("calcDilution").onclick=()=>{
+ const ids=["dC1","dV1","dC2","dV2"], vals=ids.map(id=>byId(id).value.trim()===""?null:Number(byId(id).value));
+ const missing=vals.map((v,i)=>v===null?i:-1).filter(i=>i>=0);
+ if(missing.length!==1||vals.some(v=>v!==null&&(!Number.isFinite(v)||v<=0))){byId("dilutionResult").textContent=tr("Enter exactly three positive values and leave one field blank.","ठीक तीन धनात्मक मान भरें और एक खाली छोड़ें।");return}
+ const [c1,v1,c2,v2]=vals, k=missing[0];let answer;
+ if(k===0)answer=c2*v2/v1;else if(k===1)answer=c2*v2/c1;else if(k===2)answer=c1*v1/v2;else answer=c1*v1/c2;
+ if(!Number.isFinite(answer)||answer<=0){byId("dilutionResult").textContent=tr("Could not calculate a valid value.","मान की गणना नहीं हो सकी।");return}
+ byId(ids[k]).value=Number(answer.toPrecision(7));
+ byId("dilutionResult").textContent=ids[k].toUpperCase()+" = "+answer.toPrecision(6);
+};
