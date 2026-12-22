@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>Chemistry Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brandmark">⚗</div><div><b>Chemistry Lab</b><small>Learn • Explore • Practice</small></div><button id="langBtn" class="ghost">हिंदी</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><span class="eyebrow">YOUR POCKET SCIENCE STUDIO</span><h1>Explore chemistry.<br><em>Understand the world.</em></h1><p>Learn concepts, explore elements and practise safely — even offline.</p><div class="hero-stats"><div><b>118</b><small>Elements</small></div><div><b>500+</b><small>Chemicals goal</small></div><div><b>Offline</b><small>Ready</small></div></div></div>
+<h2>Learning studio</h2><div class="tiles">
+<button class="tile" data-go="periodic"><span>⚛️</span><b>Periodic Table</b><small>Explore all 118 elements</small></button>
+<button class="tile" data-go="chemicals"><span>🧪</span><b>Chemical Library</b><small>Search chemicals & uses</small></button>
+<button class="tile" data-go="reactions"><span>⚗️</span><b>Reaction Explorer</b><small>Evidence-based outcomes</small></button>
+<button class="tile" data-go="practicals"><span>🔬</span><b>Virtual Practicals</b><small>Learn lab concepts safely</small></button>
+<button class="tile" data-go="quiz"><span>🎯</span><b>Challenge Zone</b><small>Quiz, points and progress</small></button>
+<button class="tile" data-go="calculators"><span>🧮</span><b>Calculators</b><small>Molarity & molar mass</small></button>
+<button class="tile" data-go="body"><span>🫀</span><b>Body Impact</b><small>Understand chemical hazards</small></button>
+<button class="tile" data-go="updates"><span>⬇️</span><b>Update Center</b><small>Content pack status</small></button>
+</div>
+<div class="notice"><b>Safety first</b><p>Never mix unknown chemicals. This learning app does not provide dangerous mixing instructions or exposure guidance.</p></div>
+</section>
+<section id="periodic" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Periodic table</h1><p>Tap any element to learn its properties and uses.</p></div></div><input id="elementSearch" placeholder="Search name, symbol or atomic number"><div id="periodicGrid" class="periodic-grid"></div><div id="elementDetail" class="detail-card">Select an element to see its details.</div></section>
+<section id="chemicals" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Chemical library</h1><p>Learn formula, category, common uses and safety.</p></div></div><input id="chemicalSearch" placeholder="Search chemical or formula"><div id="chemicalList" class="list"></div></section>
+<section id="reactions" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Reaction explorer</h1><p>Only reviewed examples are shown. Unknown pairs are not guessed.</p></div></div><div class="notice"><b>Educational boundary</b><p>This explorer avoids instructions, quantities and procedures for hazardous combinations.</p></div><div id="reactionList" class="list"></div></section>
+<section id="practicals" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Virtual practicals</h1><p>Understand the purpose, observation and principle.</p></div></div><div id="practicalList" class="list"></div></section>
+<section id="quiz" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Challenge zone</h1><p>Quick chemistry questions. Earn learning points.</p></div></div><div class="quiz-card" id="quizCard"></div></section>
+<section id="calculators" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Chemistry calculators</h1><p>Basic study calculators.</p></div></div><div class="panel"><h3>Molarity calculator</h3><label>Moles of solute (mol)<input id="moles" type="number" step="any" placeholder="e.g. 0.5"></label><label>Solution volume (litres)<input id="volume" type="number" step="any" placeholder="e.g. 1"></label><button id="calcMolarity" class="primary">Calculate molarity</button><div id="molarityResult" class="result">Result will appear here.</div></div><div class="panel"><h3>Molar mass lookup</h3><p>Search an element in the periodic table for its standard atomic weight. Formula parsing will be added in a later release.</p><button class="secondary" data-go="periodic">Open periodic table</button></div></section>
+<section id="body" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Human body impact</h1><p>Conceptual toxicology education — not medical advice.</p></div></div><div class="notice"><b>Emergency warning</b><p>If exposure or poisoning is suspected, move away from the source if safe and contact local emergency services / poison support immediately. Do not wait for an app result.</p></div><div class="panel"><label>Select a substance<select id="toxinSelect"><option value="co">Carbon monoxide</option><option value="lead">Lead</option><option value="mercury">Mercury</option><option value="methanol">Methanol</option><option value="ethanol">Ethanol</option></select></label><div id="toxinInfo" class="result"></div><div class="body-figure">🧍<div>Conceptual organ impact view</div><div id="organTags" class="tags"></div></div></div></section>
+<section id="updates" class="screen"><div class="section-head"><button class="back" data-go="home">←</button><div><h1>Update center</h1><p>App version and offline content status.</p></div></div><div class="panel"><div class="version">Version <b>0.1.0</b></div><p>This starter release stores its learning interface and starter data inside the app. Remote content-pack delivery and secure update verification are planned next; no live update server is configured yet.</p><button id="checkUpdates" class="primary">Check update status</button><div id="updateStatus" class="result">Last checked: not yet checked.</div></div></section>
+</main>
+<nav class="bottom-nav"><button class="selected" data-go="home">⌂<small>Home</small></button><button data-go="periodic">⚛<small>Elements</small></button><button data-go="chemicals">🧪<small>Library</small></button><button data-go="quiz">✦<small>Quiz</small></button></nav>
+<script src="app.js"></script>
+</body></html>
