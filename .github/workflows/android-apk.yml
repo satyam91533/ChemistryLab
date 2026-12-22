@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'app/**'
+      - 'tests/**'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/android-apk.yml'
@@ -15,6 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test offline learning logic
+        run: |
+          node --check app/src/main/assets/www/data.js
+          node --check app/src/main/assets/www/app.js
+          node tests/core.test.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,11 +34,31 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle assembleDebug
+      - name: Build APK
+        env:
+          CHEMLAB_KEYSTORE_BASE64: ${{ secrets.CHEMLAB_KEYSTORE_BASE64 }}
+          CHEMLAB_STORE_PASSWORD: ${{ secrets.CHEMLAB_STORE_PASSWORD }}
+          CHEMLAB_KEY_ALIAS: ${{ secrets.CHEMLAB_KEY_ALIAS }}
+          CHEMLAB_KEY_PASSWORD: ${{ secrets.CHEMLAB_KEY_PASSWORD }}
+        run: |
+          if [ -n "$CHEMLAB_KEYSTORE_BASE64" ]; then
+            if [ -z "$CHEMLAB_STORE_PASSWORD" ] || [ -z "$CHEMLAB_KEY_ALIAS" ] || [ -z "$CHEMLAB_KEY_PASSWORD" ]; then
+              echo "Persistent signing configuration incomplete"
+              exit 1
+            fi
+            export CHEMLAB_KEYSTORE_PATH="$RUNNER_TEMP/chemlab-signing.jks"
+            printf '%s' "$CHEMLAB_KEYSTORE_BASE64" | base64 -d > "$CHEMLAB_KEYSTORE_PATH"
+            chmod 600 "$CHEMLAB_KEYSTORE_PATH"
+          else
+            echo "Using CI debug signing: updates across builds are not guaranteed."
+          fi
+          gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ChemistryLab-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Clean signing file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/chemlab-signing.jks"

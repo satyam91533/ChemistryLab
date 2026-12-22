@@ -11,16 +11,28 @@ android {
         applicationId = "com.chemistrylab.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+
+    val path = System.getenv("CHEMLAB_KEYSTORE_PATH")
+    val storePass = System.getenv("CHEMLAB_STORE_PASSWORD")
+    val alias = System.getenv("CHEMLAB_KEY_ALIAS")
+    val keyPass = System.getenv("CHEMLAB_KEY_PASSWORD")
+    if (!path.isNullOrBlank() && !storePass.isNullOrBlank() &&
+        !alias.isNullOrBlank() && !keyPass.isNullOrBlank()) {
+        val persistent = signingConfigs.create("persistent") {
+            storeFile = file(path)
+            storePassword = storePass
+            keyAlias = alias
+            keyPassword = keyPass
+        }
+        buildTypes.getByName("debug").signingConfig = persistent
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    kotlinOptions { jvmTarget = "17" }
 }

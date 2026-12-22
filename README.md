@@ -1,20 +1,27 @@
-# Chemistry Lab
+# Chemistry Lab — Android 0.2.0
 
-An offline-first Android chemistry learning app with an interactive periodic table, chemical library, evidence-based reaction explorer, virtual practicals, quizzes and calculators.
+An offline-first chemistry learning studio for Android 6.0 and newer.
 
-## Build an APK
-Open the repository in Android Studio, or use **Actions → Build Android APK** after the workflow completes. The debug APK is uploaded as a workflow artifact.
+## What is included
+- Scrollable, color-coded 18-column periodic table with all 118 elements, search, approximate atomic masses and educational uses.
+- 124 compound reference cards plus 118 element cards (242 total), searchable and filterable.
+- Six interactive conceptual virtual demonstrations and six curated reaction concept cards. No arbitrary reaction predictions or human exposure simulation.
+- Chemistry concepts, element symbols, and 13,806 ordered atomic-number comparison quiz variants; saved XP, answer progress and bookmarks.
+- Approximate formula mass and basic molarity calculators.
+- Seven human anatomy/safety cards with a selectable illustrated body model.
+- English/Hindi navigation and quiz prompts; much reference detail remains English.
+- Offline data-only element quiz pack updates. See `study-packs/elements-v1.json`.
 
-## Learning modules
-- Chemical library and search
-- Interactive periodic table (118 elements)
-- Reaction explorer with verified / no-known-reaction / unknown classifications
-- Virtual practicals and safety-first learning
-- Quizzes, XP and chemistry calculators
-- Offline access to bundled learning content
+## APK
+Use **Actions → Build Android APK**. Open the completed run and download `ChemistryLab-debug-apk`. Extract `app-debug.apk` from the ZIP. Debug build is an educational preview, not a production release.
 
-## Safety
-Educational content only. The app does not provide instructions for dangerous chemical mixtures, toxic exposures, or hazardous experiments. Reaction records must be evidence-based and include conditions and safety context.
+## Update support
+The app works without network access. To add a study pack without reinstalling, download a trusted JSON pack to the phone, open Updates, and import the file. Supported question types are `symbol` and `comparison`, based on atomic numbers. Version numbers must increase; app code is never imported. The sample pack contains five questions.
 
-## Current release
-Initial Android shell and offline learning interface (0.1.0). Content coverage will expand through verified data packs.
+Android APK upgrades require the same application ID, matching signing key and greater version code. This project supports persistent signing using repository Actions secrets `CHEMLAB_KEYSTORE_BASE64`, `CHEMLAB_STORE_PASSWORD`, `CHEMLAB_KEY_ALIAS`, and `CHEMLAB_KEY_PASSWORD`. Store a private signing key safely outside the repository; never commit it. If these secrets are not configured, CI uses its debug key and in-place APK upgrades are not guaranteed. The first preview APK may use a different key.
+
+## Verification
+Run `node tests/core.test.cjs` for basic data, position, comparison-variant, formula parsing, and pack validation tests. GitHub Actions runs these checks before building.
+
+## Scope
+Learning models are illustrative, not experimentally validated simulations. A 500+ compound database has not yet been achieved. The 13,806 count is quiz variants, not verified chemical reactions. Content is educational, not a substitute for supervised practical work, safety data sheets, or medical help.
