@@ -32,6 +32,11 @@ function validatePack(obj){
  });
  return {schema:1,version:obj.version,questions}
 }
-return {position,comparisonPair,formulaMass,validatePack};
+function elementLocation(n){
+ if(!Number.isInteger(n)||n<1||n>118)throw Error("Invalid atomic number");
+ const [r,c]=position(n);
+ return {period:r===8?6:r===9?7:r,group:r>=8?null:c};
+}
+return {position,elementLocation,comparisonPair,formulaMass,validatePack};
 })();
 if(typeof module!=="undefined")module.exports=ChemCore;

@@ -144,3 +144,123 @@ const reactionConcepts=[
 ["Reaction and energy","Energy","Some chemical changes exchange heat with their surroundings.","Bond changes and energy transfer are related, but temperature changes alone do not identify a reaction."],
 ["Color changes","Observation","A change in color can be visible when new chemical species form.","Color alone is not proof of chemical change; compare multiple observations."]
 ];
+
+// Additional molecular formula references: food chemistry, minerals and biochemistry.
+// Dipeptides are structural classroom examples, not preparation, exposure, or medical advice.
+const extraReferenceCompounds = [
+["Cellobiose","C12H22O11","Carbohydrate","Cellulose structure"],
+["Melibiose","C12H22O11","Carbohydrate","Plant carbohydrate chemistry"],
+["Isomaltose","C12H22O11","Carbohydrate","Starch carbohydrate reference"],
+["Raffinose","C18H32O16","Carbohydrate","Plant oligosaccharide chemistry"],
+["Stachyose","C24H42O21","Carbohydrate","Plant oligosaccharide chemistry"],
+["Maltotriose","C18H32O16","Carbohydrate","Starch-derived oligosaccharide"],
+["N-acetylglucosamine","C8H15NO6","Carbohydrate","Structural carbohydrate research"],
+["Glucosamine","C6H13NO5","Carbohydrate","Amino sugar chemistry"],
+["Glucuronic acid","C6H10O7","Organic acid","Carbohydrate metabolism reference"],
+["Galacturonic acid","C6H10O7","Organic acid","Pectin structure"],
+["Myo-inositol","C6H12O6","Polyol","Cyclitol and cell chemistry"],
+["Cellulose repeating unit","C6H10O5","Polymer unit","Paper and plant fiber structure"],
+["Chitin repeating unit","C8H13NO5","Polymer unit","Structural polysaccharide chemistry"],
+["Adenosine","C10H13N5O4","Nucleoside","Nucleic acid building-block chemistry"],
+["Guanosine","C10H13N5O5","Nucleoside","Nucleic acid chemistry"],
+["Cytidine","C9H13N3O5","Nucleoside","Nucleic acid chemistry"],
+["Uridine","C9H12N2O6","Nucleoside","RNA component chemistry"],
+["Thymidine","C10H14N2O5","Nucleoside","DNA component chemistry"],
+["Pantothenic acid","C9H17NO5","Vitamin","Vitamin B5; nutrient chemistry"],
+["Pyridoxine","C8H11NO3","Vitamin","Vitamin B6; nutrient chemistry"],
+["Nicotinamide","C6H6N2O","Vitamin","Vitamin B3 form; biochemistry"],
+["Phylloquinone","C31H46O2","Vitamin","Vitamin K1; nutrient chemistry"],
+["Ergocalciferol","C28H44O","Vitamin","Vitamin D2; nutrient chemistry"],
+["Caprylic acid","C8H16O2","Lipid","Fatty acid structure"],
+["Capric acid","C10H20O2","Lipid","Fatty acid structure"],
+["Lauric acid","C12H24O2","Lipid","Fatty acid structure"],
+["Myristic acid","C14H28O2","Lipid","Fatty acid structure"],
+["Arachidic acid","C20H40O2","Lipid","Fatty acid structure"],
+["Behenic acid","C22H44O2","Lipid","Fatty acid structure"],
+["Alpha-linolenic acid","C18H30O2","Lipid","Unsaturated fatty acid structure"],
+["Squalene","C30H50","Lipid","Natural lipid chemistry"],
+["Ergosterol","C28H44O","Lipid","Fungal sterol chemistry"],
+["Beta-sitosterol","C29H50O","Lipid","Plant sterol chemistry"],
+["Kaempferol","C15H10O6","Pigment","Plant flavonoid chemistry"],
+["Quercetin","C15H10O7","Pigment","Plant flavonoid chemistry"],
+["Apigenin","C15H10O5","Pigment","Plant flavonoid chemistry"],
+["Naringenin","C15H12O5","Organic","Citrus flavonoid chemistry"],
+["Zeaxanthin","C40H56O2","Pigment","Carotenoid chemistry"],
+["Astaxanthin","C40H52O4","Pigment","Carotenoid chemistry"],
+["Magnesium carbonate","MgCO3","Mineral","Mineral and material science"],
+["Dolomite","CaMg(CO3)2","Mineral","Carbonate mineral structure"],
+["Fluorite","CaF2","Mineral","Mineral and optical material science"],
+["Rutile","TiO2","Mineral","Titanium dioxide crystal structure"],
+["Corundum","Al2O3","Mineral","Hard mineral and gemstone structure"],
+["Wollastonite","CaSiO3","Mineral","Ceramic and mineral materials"],
+["Forsterite","Mg2SiO4","Mineral","Silicate mineral structure"],
+["Enstatite","MgSiO3","Mineral","Silicate mineral structure"],
+["Zircon","ZrSiO4","Mineral","Mineralogy and ceramics"],
+["Spinel","MgAl2O4","Mineral","Crystal structure and ceramics"],
+["Hydroxyapatite","Ca5(PO4)3OH","Mineral","Mineral component of bones and teeth"],
+["Barium sulfate","BaSO4","Salt","Mineral and materials reference"],
+["Calcium phosphate (tribasic)","Ca3(PO4)2","Salt","Phosphate mineral chemistry"],
+["Sodium gluconate","C6H11NaO7","Salt","Formulation chemistry"],
+["Potassium gluconate","C6H11KO7","Salt","Salt chemistry reference"],
+["Calcium gluconate","Ca(C6H11O7)2","Salt","Calcium salt reference"]
+];
+chemicals.push(...extraReferenceCompounds.map(c=>[...c,"Educational reference only; consult an appropriate safety data sheet."]));
+// 20 common amino acid residue choices; each ordered pair is one distinct
+// dipeptide structural example (Gly–Ala and Ala–Gly are different sequences).
+// Counts describe neutral, unmodified, linear dipeptide formulas.
+const aminoFormulaRows=[
+["Gly",2,5,1,2,0],["Ala",3,7,1,2,0],["Val",5,11,1,2,0],
+["Leu",6,13,1,2,0],["Ile",6,13,1,2,0],["Ser",3,7,1,3,0],
+["Thr",4,9,1,3,0],["Cys",3,7,1,2,1],["Met",5,11,1,2,1],
+["Asp",4,7,1,4,0],["Glu",5,9,1,4,0],["Asn",4,8,2,3,0],
+["Gln",5,10,2,3,0],["Lys",6,14,2,2,0],["Arg",6,14,4,2,0],
+["His",6,9,3,2,0],["Phe",9,11,1,2,0],["Tyr",9,11,1,3,0],
+["Trp",11,12,2,2,0],["Pro",5,9,1,2,0]
+];
+for(const a of aminoFormulaRows)for(const b of aminoFormulaRows){
+ const counts=a.slice(1).map((n,i)=>n+b[i+1]-(i===1?2:i===3?1:0));
+ const formula=counts.map((n,i)=>n===0?"":"CHNOS"[i]+(n===1?"":n)).join("");
+ chemicals.push([a[0]+"–"+b[0],formula,"Dipeptide (formula model)",
+ "Ordered amino acid pair; explore molecular formula, composition and sequence isomerism.",
+ "Structural model only; no production or biological activity is implied."]);
+}
+
+const elementNamesHi=["हाइड्रोजन","हीलियम","लिथियम","बेरिलियम","बोरॉन","कार्बन","नाइट्रोजन","ऑक्सीजन","फ्लोरीन","नियॉन","सोडियम","मैग्नीशियम","एल्युमिनियम","सिलिकॉन","फॉस्फोरस","सल्फर","क्लोरीन","आर्गन","पोटैशियम","कैल्शियम","स्कैंडियम","टाइटेनियम","वैनेडियम","क्रोमियम","मैंगनीज","आयरन","कोबाल्ट","निकेल","कॉपर","जिंक","गैलियम","जर्मेनियम","आर्सेनिक","सेलेनियम","ब्रोमीन","क्रिप्टॉन","रुबिडियम","स्ट्रॉन्शियम","इट्रियम","जिरकोनियम","नियोबियम","मोलिब्डेनम","टेक्नीशियम","रूथेनियम","रोडियम","पैलेडियम","सिल्वर","कैडमियम","इंडियम","टिन","एंटीमनी","टेल्यूरियम","आयोडीन","जीनॉन","सीज़ियम","बेरियम","लैंथेनम","सीरियम","प्रासियोडिमियम","नियोडिमियम","प्रोमेथियम","समेरियम","यूरोपियम","गैडोलिनियम","टर्बियम","डिस्प्रोसियम","होल्मियम","अर्बियम","थुलियम","इटर्बियम","ल्यूटेशियम","हैफ्नियम","टैंटलम","टंग्स्टन","रीनियम","ऑस्मियम","इरिडियम","प्लैटिनम","गोल्ड","मरकरी","थैलियम","लेड","बिस्मथ","पोलोनियम","एस्टेटीन","रेडॉन","फ्रांसियम","रेडियम","एक्टिनियम","थोरियम","प्रोटैक्टिनियम","यूरेनियम","नेप्टूनियम","प्लूटोनियम","अमेरिसियम","क्यूरियम","बर्केलियम","कैलिफोर्नियम","आइंस्टीनियम","फर्मियम","मेंडेलीवियम","नोबेलियम","लॉरेन्सियम","रदरफोर्डियम","डब्नियम","सीबोर्गियम","बोहरियम","हैसियम","माइटनरियम","डार्मस्टैडटियम","रॉन्टजेनियम","कोपरनिसियम","निहोनियम","फ्लेरोवियम","मॉस्कोवियम","लिवरमोरियम","टेनेसीन","ओगानेसॉन"];
+const elementUsesHi=["ईंधन अनुसंधान और जल रसायन","शीतलन, रिसाव जाँच और गुब्बारे","रिचार्जेबल बैटरियाँ और विशेष काँच","विशेष मिश्रधातु; धूल हानिकारक","बोरोसिलिकेट काँच और सामग्री","कार्बनिक रसायन, ग्रेफाइट और सामग्री","उर्वरक और निष्क्रिय वातावरण","श्वसन एवं चिकित्सा में","फ्लोराइड यौगिक और विशेष सामग्री","प्रकाश उपकरण","महत्वपूर्ण जैविक आयन तथा औद्योगिक यौगिक","हल्की मिश्रधातु और जैविक प्रक्रियाएँ","पैकेजिंग, परिवहन और निर्माण","अर्धचालक, काँच और सिरेमिक","उर्वरक, डीएनए और जैविक ऊर्जा","औद्योगिक रसायन और रबर सामग्री","जल शोधन और पीवीसी उद्योग","वेल्डिंग सुरक्षा गैस और प्रकाश","आवश्यक इलेक्ट्रोलाइट और उर्वरक","हड्डियाँ, सीमेंट और चूना","विशेष एल्युमिनियम मिश्रधातु","प्रत्यारोपण, विमान तथा वर्णक","इस्पात और ऊर्जा भंडारण","स्टेनलेस स्टील और कोटिंग","इस्पात और बैटरी","इस्पात और हीमोग्लोबिन","बैटरी पदार्थ और मिश्रधातु","स्टेनलेस स्टील और बैटरी","बिजली के तार और पाइप","गैल्वनीकरण और जैविक एंजाइम","अर्धचालक और एलईडी","फाइबर ऑप्टिक्स और अर्धचालक","विशेष अर्धचालक; विषैले यौगिक","काँच और सूक्ष्म पोषक तत्व","विशेष रासायनिक सामग्री","प्रकाश और वैज्ञानिक लेज़र","अनुसंधान और परमाणु घड़ियाँ","सिरेमिक और विशेष काँच","दीप्त पदार्थ और सिरेमिक","विशेष इंजीनियरिंग और सिरेमिक","अतिचालक और इस्पात मिश्रधातु","इस्पात और औद्योगिक उत्प्रेरक","चिकित्सकीय इमेजिंग अनुसंधान","इलेक्ट्रॉनिक्स और उत्प्रेरक","वाहनों के उत्प्रेरक","उत्प्रेरक और इलेक्ट्रॉनिक्स","इलेक्ट्रॉनिक्स, दर्पण और सामग्री","विशेष बैटरी; विषैली धातु","टचस्क्रीन और डिस्प्ले","सोल्डर और सुरक्षात्मक कोटिंग","विशेष सामग्री और मिश्रधातु","सौर सेल और तापविद्युत सामग्री","थायरॉइड हार्मोन और औषधीय यौगिक","विशेष प्रकाश और चिकित्सकीय उपयोग","परमाणु घड़ियाँ और अनुसंधान","चिकित्सकीय इमेजिंग यौगिक","ऑप्टिकल काँच और उत्प्रेरक","काँच की पॉलिश और उत्प्रेरक","चुंबक और विशेष काँच","शक्तिशाली स्थायी चुंबक","विशेष वैज्ञानिक अनुसंधान","चुंबकीय सामग्री","डिस्प्ले के दीप्त पदार्थ","एमआरआई कॉन्ट्रास्ट यौगिक","हरे दीप्त पदार्थ और चुंबक","उच्च प्रदर्शन चुंबक","लेज़र और चुंबकीय अनुसंधान","फाइबर ऑप्टिक प्रवर्धक","विशेष लेज़र","परमाणु घड़ी और लेज़र","चिकित्सकीय अनुसंधान और उत्प्रेरक","सूक्ष्म इलेक्ट्रॉनिक्स","कैपेसिटर और प्रत्यारोपण","कठोर औजार और उच्च-ताप सामग्री","विमान इंजन की मिश्रधातु","विशेष मिश्रधातु; कुछ यौगिक अत्यंत विषैले","स्पार्क प्लग और उच्च ताप उपकरण","उत्प्रेरक और चिकित्सा उपकरण","इलेक्ट्रॉनिक्स, आभूषण और दंत चिकित्सा","ऐतिहासिक मापन उपकरण; विषैला","विशेष इलेक्ट्रॉनिक्स; अत्यंत विषैला","नियंत्रित विकिरण सुरक्षा सामग्री; विषैला","औषधीय यौगिक और मिश्रधातु","केवल नियंत्रित अनुसंधान; अत्यंत हानिकारक","रेडियोआइसोटोप अनुसंधान","दैनिक उपयोग नहीं; रेडियोधर्मी खतरा","केवल वैज्ञानिक अनुसंधान","ऐतिहासिक अनुसंधान; रेडियोधर्मी खतरा","नियंत्रित वैज्ञानिक अनुसंधान","नियंत्रित वैज्ञानिक अनुसंधान","वैज्ञानिक अनुसंधान","विनियमित ऊर्जा और वैज्ञानिक अनुसंधान","नियंत्रित वैज्ञानिक अनुसंधान","नियंत्रित वैज्ञानिक अनुसंधान","सीलबंद स्रोतों वाले धुआँ डिटेक्टर","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है","वैज्ञानिक अनुसंधान; सामान्य दैनिक उपयोग स्थापित नहीं है"];
+
+// Safe normal-physiology links, not predictions of chemical exposure.
+const bodyChemistry=[
+ {en:"Water",hi:"जल",organs:[0,1,2,3,4,5,6],enText:"Water forms the medium for many normal biochemical processes and helps maintain cell and tissue fluid balance.",hiText:"जल अनेक सामान्य जैवरासायनिक प्रक्रियाओं का माध्यम है और कोशिकाओं तथा ऊतकों के द्रव संतुलन में सहायता करता है।"},
+ {en:"Oxygen",hi:"ऑक्सीजन",organs:[0,1,2],enText:"The lungs exchange gases; blood carries oxygen to tissues for normal cellular energy metabolism.",hiText:"फेफड़े गैसों का आदान-प्रदान करते हैं। रक्त सामान्य कोशिकीय ऊर्जा चयापचय के लिए ऑक्सीजन ऊतकों तक पहुँचाता है।"},
+ {en:"Glucose",hi:"ग्लूकोज़",organs:[0,2,3],enText:"Glucose is a normal energy source for cells. The liver helps regulate glucose availability.",hiText:"ग्लूकोज़ कोशिकाओं के लिए सामान्य ऊर्जा स्रोत है। यकृत ग्लूकोज़ की उपलब्धता बनाए रखने में मदद करता है।"},
+ {en:"Iron in haemoglobin",hi:"हीमोग्लोबिन में आयरन",organs:[1,2],enText:"The iron-containing haem group allows haemoglobin to carry oxygen in red blood cells.",hiText:"आयरन युक्त हीम समूह लाल रक्त कोशिकाओं के हीमोग्लोबिन को ऑक्सीजन ले जाने में सहायता करता है।"},
+ {en:"Sodium and potassium ions",hi:"सोडियम और पोटैशियम आयन",organs:[0,2,4],enText:"These normal electrolytes participate in nerve and muscle signalling and fluid balance.",hiText:"ये सामान्य इलेक्ट्रोलाइट तंत्रिका तथा मांसपेशी संकेतों और द्रव संतुलन में भाग लेते हैं।"},
+ {en:"Carbon dioxide and bicarbonate",hi:"कार्बन डाइऑक्साइड और बाइकार्बोनेट",organs:[1,4],enText:"The lungs and kidneys participate in acid–base balance through linked physiological processes.",hiText:"फेफड़े और गुर्दे संबंधित शारीरिक प्रक्रियाओं से अम्ल-क्षार संतुलन में भाग लेते हैं।"}
+];
+const organHi=[
+ ["संवेदना, गति और सोच का समन्वय करता है।","असुरक्षित वातावरण और अज्ञात रसायनों के संपर्क से बचें।"],
+ ["ऑक्सीजन और कार्बन डाइऑक्साइड का आदान-प्रदान करते हैं।","अनुमोदित प्रयोगशाला में उचित वेंटिलेशन रखें।"],
+ ["रक्त को शरीर में पंप करता है।","सामान्य रक्त संचार और प्रयोगशाला सुरक्षा जानें।"],
+ ["कई चयापचय और प्रसंस्करण कार्य करता है।","प्रयोगशाला के रसायन कभी न निगलें।"],
+ ["रक्त को छानने और द्रव संतुलन में सहायता करते हैं।","प्रयोगशाला सामग्री को भोजन से अलग रखें।"],
+ ["सुरक्षात्मक अवरोध बनाती है।","लेबल और सुरक्षा उपकरण संबंधी निर्देशों का पालन करें।"],
+ ["प्रकाश पहचानने और देखने में सहायता करती हैं।","पर्यवेक्षित प्रयोगशाला में उचित नेत्र सुरक्षा पहनें।"]
+];
+const lessonsHi=[
+ ["घुले कण विलायक में फैलते हैं; अतिरिक्त विलेय अघुला रह सकता है।",["खाली विलायक","कण फैलते हैं","संतृप्त होने पर कुछ कण शेष"],"घुलने पर कणों का वितरण बदलता है, जरूरी नहीं कि रासायनिक पहचान बदले।"],
+ ["सूचक अणुओं के रंग अलग-अलग pH पर भिन्न हो सकते हैं।",["अम्लीय (pH 3)","उदासीन (pH 7)","क्षारीय (pH 10)"],"सूचक का आणविक रूप बदलने से रंग बदलता है। वास्तविक सूचकों की रंग सीमा अलग होती है।"],
+ ["विभिन्न घटक स्थिर प्रावस्था से अलग-अलग दूरी तय करते हैं।",["नमूना बिंदु","घटक चलते हैं","अलग-अलग बिंदु"],"घटकों का स्थिर और गतिशील प्रावस्था से आकर्षण भिन्न होता है।"],
+ ["ठोस, द्रव और गैस में कणों का व्यवहार भिन्न होता है।",["ठोस: क्रमबद्ध कण","द्रव: पास-पास गतिशील कण","गैस: दूर-दूर कण"],"कणों की गति और आकर्षण पदार्थ की अवस्था तय करते हैं।"],
+ ["कण एक क्रमबद्ध जालक बना सकते हैं।",["बिखरे कण","छोटा क्रमबद्ध समूह","बड़ा जालक"],"कण क्रिस्टल संरचना में जुड़ते हैं।"],
+ ["रासायनिक परिवर्तन में परमाणुओं की व्यवस्था बदलती है, वे नष्ट या उत्पन्न नहीं होते।",["पूर्व अवस्था","बंध बदलते हैं","समान परमाणु"],"दोनों अवस्थाओं में हर रंग के परमाणु गिनें। संख्या समान है।"]
+];
+lessons.push(
+ {en:"Filtration concept",hi:"निस्यंदन सिद्धांत",concept:"A barrier can separate suspended particles by size.",visual:"filter",stages:["Suspended particles","Particles held by barrier","Separated phases"],why:"Filtration separates phases without changing chemical identities."},
+ {en:"Ionic attraction",hi:"आयनिक आकर्षण",concept:"Oppositely charged particles attract and like charges repel.",visual:"ions",stages:["Separated ions","Attraction","Ordered ionic pattern"],why:"Electrostatic forces help explain ionic solids."},
+ {en:"Diffusion model",hi:"विसरण मॉडल",concept:"Random particle motion can spread particles through a region.",visual:"diffusion",stages:["Particles clustered","Particles spread","More uniform distribution"],why:"The model illustrates spreading without a chemical reaction."}
+);
+lessonsHi.push(
+ ["एक अवरोध आकार के आधार पर निलंबित कणों को अलग कर सकता है।",["निलंबित कण","अवरोध पर कण","अलग प्रावस्थाएँ"],"निस्यंदन में रासायनिक पहचान बदले बिना प्रावस्थाएँ अलग होती हैं।"],
+ ["विपरीत आवेश वाले कण आकर्षित और समान आवेश वाले प्रतिकर्षित होते हैं।",["अलग आयन","आकर्षण","क्रमबद्ध आयनिक प्रतिरूप"],"स्थिरवैद्युत बल आयनिक ठोस की व्याख्या में सहायक हैं।"],
+ ["कणों की अनियमित गति उन्हें किसी क्षेत्र में फैला सकती है।",["समूहित कण","कण फैलते हैं","अधिक समान वितरण"],"यह बिना रासायनिक परिवर्तन के विसरण दर्शाता है।"]
+);

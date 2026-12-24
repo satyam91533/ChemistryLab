@@ -7,6 +7,12 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.webkit.ValueCallback
+import android.webkit.JavascriptInterface
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+import java.io.ByteArrayOutputStream
+import org.json.JSONObject
+import java.util.concurrent.atomic.AtomicBoolean
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -17,6 +23,56 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var pendingFile: ValueCallback<Array<Uri>>? = null
     private val pickerRequest = 41
+    private val fetchingPack = AtomicBoolean(false)
+    private val packUrl = "https://raw.githubusercontent.com/satyam91533/ChemistryLab/main/study-packs/latest.json"
+    @Volatile private var closing = false
+
+    inner class StudyPackBridge {
+        @JavascriptInterface
+        fun checkForUpdates() {
+            if (closing || !fetchingPack.compareAndSet(false, true)) return
+            Thread {
+                var connection: HttpsURLConnection? = null
+                var payload: String? = null
+                var error: String? = null
+                try {
+                    val conn = URL(packUrl).openConnection() as HttpsURLConnection
+                    connection = conn
+                    conn.connectTimeout = 10000
+                    conn.readTimeout = 10000
+                    conn.instanceFollowRedirects = false
+                    conn.useCaches = false
+                    conn.setRequestProperty("Accept", "application/json")
+                    conn.setRequestProperty("Accept-Encoding", "identity")
+                    if (conn.responseCode != 200) throw IllegalStateException("HTTP error")
+                    if (conn.contentLength > 250000) throw IllegalStateException("Pack too large")
+                    val bytes = ByteArrayOutputStream()
+                    conn.inputStream.use { stream ->
+                        val buffer = ByteArray(4096)
+                        while (true) {
+                            val n = stream.read(buffer)
+                            if (n < 0) break
+                            if (bytes.size() + n > 250000) throw IllegalStateException("Pack too large")
+                            bytes.write(buffer, 0, n)
+                        }
+                    }
+                    payload = bytes.toString("UTF-8")
+                } catch (_: Exception) {
+                    error = "Network unavailable or the study pack could not be fetched."
+                } finally {
+                    connection?.disconnect()
+                    fetchingPack.set(false)
+                }
+                val dataArg = payload?.let { JSONObject.quote(it) } ?: "null"
+                val errorArg = error?.let { JSONObject.quote(it) } ?: "null"
+                runOnUiThread {
+                    if (!closing && ::webView.isInitialized) {
+                        webView.evaluateJavascript("window.onStudyPack && window.onStudyPack($dataArg,$errorArg)", null)
+                    }
+                }
+            }.start()
+        }
+    }
 
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +93,7 @@ class MainActivity : Activity() {
         webView.settings.allowFileAccessFromFileURLs = false
         webView.settings.allowUniversalAccessFromFileURLs = false
         webView.settings.blockNetworkLoads = true
+        webView.addJavascriptInterface(StudyPackBridge(), "AppUpdates")
         webView.webViewClient = object : WebViewClient() {
             private fun isLocal(url: String): Boolean = url.startsWith("file:///android_asset/www/")
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
@@ -92,6 +149,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        closing = true
+        if (::webView.isInitialized) webView.removeJavascriptInterface("AppUpdates")
         pendingFile?.onReceiveValue(null)
         pendingFile = null
         if (::webView.isInitialized) webView.destroy()

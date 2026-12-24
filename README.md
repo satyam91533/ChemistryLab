@@ -1,30 +1,35 @@
-# Chemistry Lab — Android 0.3.0
+# Chemistry Lab — Android 0.4.0
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
 ## What is included
 - Scrollable, color-coded 18-column periodic table with all 118 elements, search, approximate atomic masses and educational uses.
-- 124 compound reference cards plus 118 element cards (242 total), searchable and filterable.
-- Six interactive conceptual virtual demonstrations and six curated reaction concept cards. No arbitrary reaction predictions or human exposure simulation.
+- 579 compound/formula reference cards (179 existing and newly added compound/mineral/polymer-unit references plus 400 distinct ordered dipeptide formula models) and 118 element cards; paginated, searchable, and filterable. The dipeptides are structural classroom examples, not independently verified practical reactions.
+- Nine interactive conceptual virtual demonstrations and six curated reaction concept cards. No arbitrary reaction predictions or human exposure simulation.
 - Chemistry concepts, element symbols, and 13,806 ordered atomic-number comparison quiz variants; saved XP, answer progress and bookmarks.
 - Approximate formula mass, molarity, normality and dilution-relationship calculators.
-- Seven human anatomy/safety cards with a selectable illustrated body model.
-- English/Hindi navigation and quiz prompts; much reference detail remains English.
-- Offline data-only element quiz pack updates. See `study-packs/elements-v1.json`.
+- Seven human anatomy/safety cards, six normal physiology chemistry lessons with organ highlights, and a selectable illustrated body model.
+- English/Hindi navigation, periodic table element names and uses, family filters and comparison, virtual lesson text, body anatomy and quiz prompts. Compound names and detailed reference content remain partly English.
+- Offline data-only quiz pack updates, manual import, and optional HTTPS check at launch. Nine lesson-specific practical notebooks are saved locally. See `study-packs/latest.json`.
 
 ## APK
 Use **Actions → Build Android APK**. Open the completed run and download `ChemistryLab-debug-apk`. Extract `app-debug.apk` from the ZIP. Debug build is an educational preview, not a production release.
 
 ## Update support
-The app works without network access. To add a study pack without reinstalling, download a trusted JSON pack to the phone, open Updates, and import the file. Supported question types are `symbol` and `comparison`, based on atomic numbers. Version numbers must increase; app code is never imported. The sample pack contains five questions.
+All bundled content works without network access. Updates can download the latest question pack from the project's fixed HTTPS raw GitHub URL or import a trusted local JSON file. The update bridge does not allow arbitrary URLs, redirects, or code downloads, caps input at 250 KB, and uses strict schema validation; only `symbol` and `comparison` records are accepted. A newer version is required, and the old pack is retained on failure. The v2 pack has 177 questions; the original five-question sample is also retained. HTTPS authenticates the transport, not a separate release signature. Offline operation remains available when internet is unavailable.
 
 Android APK upgrades require the same application ID, matching signing key and greater version code. This project supports persistent signing using repository Actions secrets `CHEMLAB_KEYSTORE_BASE64`, `CHEMLAB_STORE_PASSWORD`, `CHEMLAB_KEY_ALIAS`, and `CHEMLAB_KEY_PASSWORD`. Store a private signing key safely outside the repository; never commit it. If these secrets are not configured, CI uses its debug key and in-place APK upgrades are not guaranteed. The first preview APK may use a different key.
 
 ## Calculator notes
 Normality is calculated as molarity × entered n-factor. The dilution helper solves C1V1 = C2V2 when exactly one of four positive values is blank. These are classroom mathematics tools, not chemical preparation, dosing, or handling instructions.
 
+## Reference notes
+- IUPAC periodic table: https://iupac.org/what-we-do/periodic-table-of-elements/
+- IUPAC Gold Book, peptide structural definition: https://goldbook.iupac.org/terms/view/P04479
+- The dipeptide examples use elementary formula arithmetic for neutral, unmodified linear molecules; they are not synthesis directions.
+
 ## Verification
-Run `node tests/core.test.cjs` for basic data, position, comparison-variant, formula parsing, and pack validation tests. GitHub Actions runs these checks before building.
+Run `node tests/core.test.cjs` for basic data, position, comparison-variant, formula parsing, and pack validation tests. Run `node tests/ui-smoke.test.cjs` for a mock-DOM test of the UI and update state. GitHub Actions runs both checks before building; these are not real-device or layout tests.
 
 ## Scope
-Learning models are illustrative, not experimentally validated simulations. A 500+ compound database has not yet been achieved. The 13,806 count is quiz variants, not verified chemical reactions. Content is educational, not a substitute for supervised practical work, safety data sheets, or medical help.
+Learning models are illustrative, not experimentally validated simulations. The library exceeds 500 educational reference cards, predominantly because 400 are calculated dipeptide sequence/formula models rather than curated independent use profiles. No arbitrary mixing or human-exposure prediction is offered. The 13,806 count is quiz variants, not verified chemical reactions. Content is educational, not a substitute for supervised practical work, safety data sheets, or medical help.

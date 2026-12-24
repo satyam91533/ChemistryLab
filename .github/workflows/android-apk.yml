@@ -6,6 +6,7 @@ on:
     paths:
       - 'app/**'
       - 'tests/**'
+      - 'study-packs/**'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/android-apk.yml'
@@ -24,6 +25,7 @@ jobs:
           node --check app/src/main/assets/www/data.js
           node --check app/src/main/assets/www/app.js
           node tests/core.test.cjs
+          node tests/ui-smoke.test.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

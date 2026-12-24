@@ -1,0 +1,773 @@
+{
+  "schema": 1,
+  "version": 2,
+  "questions": [
+    {
+      "type": "symbol",
+      "atomicNumber": 1
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 2
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 3
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 4
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 5
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 6
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 7
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 8
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 9
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 10
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 11
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 12
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 13
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 14
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 15
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 16
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 17
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 18
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 19
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 20
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 21
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 22
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 23
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 24
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 25
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 26
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 27
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 28
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 29
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 30
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 31
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 32
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 33
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 34
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 35
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 36
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 37
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 38
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 39
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 40
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 41
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 42
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 43
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 44
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 45
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 46
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 47
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 48
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 49
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 50
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 51
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 52
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 53
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 54
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 55
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 56
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 57
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 58
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 59
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 60
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 61
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 62
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 63
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 64
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 65
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 66
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 67
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 68
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 69
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 70
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 71
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 72
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 73
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 74
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 75
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 76
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 77
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 78
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 79
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 80
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 81
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 82
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 83
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 84
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 85
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 86
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 87
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 88
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 89
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 90
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 91
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 92
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 93
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 94
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 95
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 96
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 97
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 98
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 99
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 100
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 101
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 102
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 103
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 104
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 105
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 106
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 107
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 108
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 109
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 110
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 111
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 112
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 113
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 114
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 115
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 116
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 117
+    },
+    {
+      "type": "symbol",
+      "atomicNumber": 118
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 1,
+      "otherAtomicNumber": 118
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 2,
+      "otherAtomicNumber": 117
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 3,
+      "otherAtomicNumber": 116
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 4,
+      "otherAtomicNumber": 115
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 5,
+      "otherAtomicNumber": 114
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 6,
+      "otherAtomicNumber": 113
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 7,
+      "otherAtomicNumber": 112
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 8,
+      "otherAtomicNumber": 111
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 9,
+      "otherAtomicNumber": 110
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 10,
+      "otherAtomicNumber": 109
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 11,
+      "otherAtomicNumber": 108
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 12,
+      "otherAtomicNumber": 107
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 13,
+      "otherAtomicNumber": 106
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 14,
+      "otherAtomicNumber": 105
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 15,
+      "otherAtomicNumber": 104
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 16,
+      "otherAtomicNumber": 103
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 17,
+      "otherAtomicNumber": 102
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 18,
+      "otherAtomicNumber": 101
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 19,
+      "otherAtomicNumber": 100
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 20,
+      "otherAtomicNumber": 99
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 21,
+      "otherAtomicNumber": 98
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 22,
+      "otherAtomicNumber": 97
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 23,
+      "otherAtomicNumber": 96
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 24,
+      "otherAtomicNumber": 95
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 25,
+      "otherAtomicNumber": 94
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 26,
+      "otherAtomicNumber": 93
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 27,
+      "otherAtomicNumber": 92
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 28,
+      "otherAtomicNumber": 91
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 29,
+      "otherAtomicNumber": 90
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 30,
+      "otherAtomicNumber": 89
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 31,
+      "otherAtomicNumber": 88
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 32,
+      "otherAtomicNumber": 87
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 33,
+      "otherAtomicNumber": 86
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 34,
+      "otherAtomicNumber": 85
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 35,
+      "otherAtomicNumber": 84
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 36,
+      "otherAtomicNumber": 83
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 37,
+      "otherAtomicNumber": 82
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 38,
+      "otherAtomicNumber": 81
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 39,
+      "otherAtomicNumber": 80
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 40,
+      "otherAtomicNumber": 79
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 41,
+      "otherAtomicNumber": 78
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 42,
+      "otherAtomicNumber": 77
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 43,
+      "otherAtomicNumber": 76
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 44,
+      "otherAtomicNumber": 75
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 45,
+      "otherAtomicNumber": 74
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 46,
+      "otherAtomicNumber": 73
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 47,
+      "otherAtomicNumber": 72
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 48,
+      "otherAtomicNumber": 71
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 49,
+      "otherAtomicNumber": 70
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 50,
+      "otherAtomicNumber": 69
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 51,
+      "otherAtomicNumber": 68
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 52,
+      "otherAtomicNumber": 67
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 53,
+      "otherAtomicNumber": 66
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 54,
+      "otherAtomicNumber": 65
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 55,
+      "otherAtomicNumber": 64
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 56,
+      "otherAtomicNumber": 63
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 57,
+      "otherAtomicNumber": 62
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 58,
+      "otherAtomicNumber": 61
+    },
+    {
+      "type": "comparison",
+      "atomicNumber": 59,
+      "otherAtomicNumber": 60
+    }
+  ]
+}
