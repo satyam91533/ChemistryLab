@@ -149,10 +149,23 @@ function runSimulation(){
  if(liquid)liquid.className="beaker-liquid";if(bubbles)bubbles.innerHTML=match.type==="Gas evolution"?Array.from({length:9},(_,i)=>'<i style="--n:'+i+'"></i>').join(""):"";
  byId("beakerCaption").textContent=tr(match.type,match.type==="Gas evolution"?"गैस बनना":match.type==="Precipitation"?"अवक्षेपण":match.type==="Neutralization"?"उदासीनीकरण":match.type==="Oxidation"?"ऑक्सीकरण":match.type);
  byId("simFeedback").textContent=tr("Simulation complete · Lab mission saved on this device.","सिमुलेशन पूरा · लैब मिशन इस डिवाइस पर सहेजा गया।");
- result.textContent=tr(match.observation,match.observationHi);eq.textContent=match.equation;
+ result.textContent=tr(match.observation,match.observationHi);eq.textContent=match.equation;byId("addSimA").classList.add("added");byId("addSimB").classList.add("added");
 }
+function resetSimulator(message=true){
+ window.Chem3D?.reset();
+ byId("beakerStage").className="beaker-stage beaker-stage-3d";
+ byId("beakerCaption").textContent=tr("Drag to rotate · Pinch to zoom","घुमाने के लिए खींचें · ज़ूम के लिए पिंच करें");
+ byId("simResult").textContent=tr("Beaker cleared. Add both substances to begin a new experiment.","बीकर खाली है। नया प्रयोग शुरू करने के लिए दोनों पदार्थ डालें।");
+ byId("simEquation").textContent="—";
+ byId("simFeedback").textContent=message?tr("Beaker emptied. Select and add substances again.","बीकर खाली किया गया। पदार्थ चुनकर फिर डालें।"):"";
+ byId("addSimA").classList.remove("added");
+ byId("addSimB").classList.remove("added");
+}
+byId("simA").addEventListener("change",()=>resetSimulator(false));
+byId("simB").addEventListener("change",()=>resetSimulator(false));
+byId("resetBeaker").onclick=()=>resetSimulator(true);
 byId("runSimulation").onclick=runSimulation;
-byId("simMissionList").onclick=e=>{const button=e.target.closest("[data-sim-mission]");if(!button)return;const r=reactionRecords[Number(button.dataset.simMission)];byId("simA").value=r.a[0];byId("simB").value=r.b[0];window.Chem3D?.add("A");window.Chem3D?.add("B");runSimulation()};
+byId("simMissionList").onclick=e=>{const button=e.target.closest("[data-sim-mission]");if(!button)return;const r=reactionRecords[Number(button.dataset.simMission)];byId("simA").value=r.a[0];byId("simB").value=r.b[0];window.Chem3D?.add("A");window.Chem3D?.add("B");byId("addSimA").classList.add("added");byId("addSimB").classList.add("added");runSimulation()};
 function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElementFilters();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();renderSimulator();showOrgan();renderBodyChemistry();packStatus();updateScore();showQuestion()}
 byId("language").onclick=()=>{lang=lang==="en"?"hi":"en";write("chemLang",lang);applyLanguage()};
 byId("compoundCount").textContent=chemicals.length;applyLanguage();
