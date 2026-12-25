@@ -5,7 +5,7 @@ if(!canvas)return;
 const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:false});
 const status=document.getElementById("sim3dStatus");
 if(!gl){status.textContent="3D NOT SUPPORTED";return;}
-const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 model;varying vec3 normal;varying vec3 pos;void main(){vec4 w=model*vec4(p,1.0);pos=w.xyz;normal=mat3(model)*n;gl_Position=mvp*vec4(p,1.0);}`;
+const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 model;varying vec3 normal;varying vec3 pos;void main(){vec4 w=model*vec4(p,1.0);pos=w.xyz;normal=mat3(model)*n;gl_Position=mvp*model*vec4(p,1.0);}`;
 const fs=`precision mediump float;uniform vec4 color;uniform float alpha;varying vec3 normal;varying vec3 pos;void main(){vec3 L=normalize(vec3(-0.45,0.8,0.7));float d=max(dot(normalize(normal),L),0.0);float rim=pow(1.0-abs(normalize(normal).z),2.0);vec3 c=color.rgb*(0.48+0.52*d)+vec3(0.16,0.28,0.32)*rim;gl_FragColor=vec4(c,alpha*color.a);}`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
