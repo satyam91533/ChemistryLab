@@ -4,7 +4,34 @@ const canvas=document.getElementById("sim3dCanvas");
 if(!canvas)return;
 const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:false});
 const status=document.getElementById("sim3dStatus");
-if(!gl){status.textContent="3D NOT SUPPORTED";return;}
+if(!gl){
+ status.textContent="2D FALLBACK LAB";
+ const ctx=canvas.getContext("2d");
+ if(!ctx){status.textContent="SIMULATOR NOT SUPPORTED";return;}
+ let addedA=false,addedB=false,reaction=null,thermal=0,stirUntil=0,rot=0,zoom=1,drag=false,lastX=0;
+ function resize2d(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0)}
+ function draw2d(){resize2d();const w=canvas.clientWidth,h=canvas.clientHeight,t=performance.now()/1000;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h*.49,s=Math.min(w/230,h/300)*zoom;ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*.16);
+ ctx.shadowColor="#174a4a22";ctx.shadowBlur=18;ctx.fillStyle="#ffffff80";ctx.strokeStyle="#57999a";ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(-62*s,-91*s);ctx.lineTo(-56*s,76*s);ctx.quadraticCurveTo(-54*s,94*s,-34*s,96*s);ctx.lineTo(34*s,96*s);ctx.quadraticCurveTo(54*s,94*s,56*s,76*s);ctx.lineTo(62*s,-91*s);ctx.stroke();ctx.fill();ctx.shadowBlur=0;
+ ctx.strokeStyle="#8ababb";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-62*s,-91*s);ctx.lineTo(62*s,-91*s);ctx.stroke();
+ if(addedA||addedB){const level=addedA&&addedB?.45:.28;ctx.save();ctx.beginPath();ctx.moveTo(-56*s,-91*s);ctx.lineTo(-51*s,76*s);ctx.quadraticCurveTo(-49*s,90*s,-32*s,91*s);ctx.lineTo(32*s,91*s);ctx.quadraticCurveTo(49*s,90*s,51*s,76*s);ctx.lineTo(56*s,-91*s);ctx.closePath();ctx.clip();const col=thermal>0?"#d98a55":thermal<0?"#6aa9d5":reaction?.type==="Precipitation"?"#e2e5cf":"#54b9a7";ctx.fillStyle=col+"cc";ctx.fillRect(-60*s,91*s-level*185*s,120*s,190*s);ctx.strokeStyle="#eaffff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-55*s,91*s-level*185*s+Math.sin(t*2)*2*s);ctx.quadraticCurveTo(0,91*s-level*185*s-3*s,55*s,91*s-level*185*s+Math.sin(t*2)*2*s);ctx.stroke();ctx.restore();}
+ for(let i=0;i<7;i++){if((i<4&&!addedA)||(i>=4&&!addedB))continue;const a=i*2.4+t*(performance.now()<stirUntil?1.3:.22)*(i%2?1:-1);ctx.beginPath();ctx.arc(Math.cos(a)*31*s,Math.sin(a*1.4)*10*s+((i%3)-1)*17*s,5*s,0,Math.PI*2);ctx.fillStyle=i<4?"#5c9ee8":"#eaa65e";ctx.fill();}
+ if(reaction?.type==="Gas evolution"){for(let i=0;i<12;i++){const y=((t*38+i*19)%(150))*s;ctx.beginPath();ctx.arc(Math.sin(i*7+t)*22*s,65*s-y,3*s,0,Math.PI*2);ctx.strokeStyle="#ffffff";ctx.stroke();}}
+ if(reaction?.type==="Precipitation"){ctx.fillStyle="#e6e2c8";for(let i=0;i<28;i++){ctx.beginPath();ctx.arc(((i*17)%80-40)*s,70*s+Math.sin(i)*7*s,2.5*s,0,Math.PI*2);ctx.fill();}}
+ ctx.restore();requestAnimationFrame(draw2d)}
+ function add(which){if(which==="A")addedA=true;else addedB=true;status.textContent=(addedA?"A":"—")+" + "+(addedB?"B":"—")+" ADDED"}
+ function run(r){reaction=r||null;status.textContent=r?"REACTION · "+r.type.toUpperCase():"NO VERIFIED MODEL"}
+ function reset(){addedA=false;addedB=false;reaction=null;thermal=0;stirUntil=0;status.textContent="ADD A SUBSTANCE"}
+ function stir(){stirUntil=performance.now()+4500;status.textContent="STIRRING · VISUAL MODEL"}
+ function setTemperature(v){thermal=Math.max(-1,Math.min(1,v));status.textContent=thermal>0?"WARM · VISUAL ONLY":thermal<0?"COOL · VISUAL ONLY":"ROOM TEMPERATURE"}
+ document.getElementById("addSimA")?.addEventListener("click",()=>add("A"));document.getElementById("addSimB")?.addEventListener("click",()=>add("B"));
+ document.getElementById("stirSim")?.addEventListener("click",stir);document.getElementById("warmSim")?.addEventListener("click",()=>setTemperature(1));document.getElementById("coolSim")?.addEventListener("click",()=>setTemperature(-1));
+ document.getElementById("resetBeaker")?.addEventListener("click",reset);
+ document.getElementById("runSimulation")?.addEventListener("click",()=>{if(!addedA||!addedB)status.textContent="ADD BOTH SUBSTANCES FIRST"});
+ window.Chem3D={add,run,stir,setTemperature,ready:()=>addedA&&addedB,reset};
+ canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture?.(e.pointerId)});canvas.addEventListener("pointermove",e=>{if(drag){rot+=(e.clientX-lastX)*.012;lastX=e.clientX}});canvas.addEventListener("pointerup",()=>drag=false);canvas.addEventListener("pointercancel",()=>drag=false);canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.7,Math.min(1.5,zoom+e.deltaY*.001))},{passive:false});
+ if(window.ResizeObserver)new ResizeObserver(resize2d).observe(canvas);draw2d();return;
+}
 const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 model;varying vec3 normal;varying vec3 pos;void main(){vec4 w=model*vec4(p,1.0);pos=w.xyz;normal=mat3(model)*n;gl_Position=mvp*model*vec4(p,1.0);}`;
 const fs=`precision mediump float;uniform vec4 color;uniform float alpha;varying vec3 normal;varying vec3 pos;void main(){vec3 L=normalize(vec3(-0.45,0.8,0.7));float d=max(dot(normalize(normal),L),0.0);float rim=pow(1.0-abs(normalize(normal).z),2.0);vec3 c=color.rgb*(0.48+0.52*d)+vec3(0.16,0.28,0.32)*rim;gl_FragColor=vec4(c,alpha*color.a);}`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
