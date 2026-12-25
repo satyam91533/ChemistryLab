@@ -13,7 +13,7 @@ const doc={documentElement:{lang:"en"},getElementById:id=>elems.get(id),querySel
 const win={Chem3D:{ready:()=>true,add:()=>{},run:()=>{},reset:()=>{}}};const context=vm.createContext({document:doc,window:win,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>0,clearTimeout:()=>{},console});
 for(const file of ["data.js","core.js","app.js"])vm.runInContext(fs.readFileSync(root+file,"utf8"),context,{filename:file});
 const get=id=>elems.get(id);
-assert.match(html,/id="resetBeaker"/);assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);assert.match(sim3d,/performance\.now\(\)/);assert.match(sim3d,/tick\*1\.7/);
+assert.match(html,/id="resetBeaker"/);assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/gl_Position=mvp\*model\*vec4\(p,1\.0\)/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);assert.match(sim3d,/performance\.now\(\)/);assert.match(sim3d,/tick\*1\.7/);
 assert.equal(get("compoundCount").textContent,1579);assert.match(get("simA").innerHTML,/water · H2O/i);assert.match(get("simA").innerHTML,/Copper sulfate/);
 assert.match(get("periodicGrid").innerHTML,/data-el="118"/);
 assert.match(get("compareResult").innerHTML,/O · Oxygen/);
