@@ -1,11 +1,11 @@
-# Chemistry Lab — Android 0.8.3
+# Chemistry Lab — Android 0.8.4
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
 ## What is included
 - Scrollable, color-coded 18-column periodic table with all 118 elements, search, approximate atomic masses and educational uses.
 - 579 compound/formula reference cards (179 existing and newly added compound/mineral/polymer-unit references plus 400 distinct ordered dipeptide formula models) and 118 element cards; paginated, searchable, and filterable. The dipeptides are structural classroom examples, not independently verified practical reactions.
-- Offline WebGL 3D virtual beaker with corrected world-space transforms, drag-to-rotate, pinch/wheel zoom, two-substance add controls, and 8 curated reaction-reference visual models. This is a 3D educational visualization, not a validated molecular dynamics engine. Nine guided conceptual demonstrations remain secondary. The two-substance lookup reports unknown/insufficient data for unlisted pairs; it does not predict reactions.
+- Offline WebGL 3D virtual beaker with corrected world-space transforms, drag-to-rotate, stir and visual temperature controls, pinch/wheel zoom, two-substance add controls, and 8 curated reaction-reference visual models. This is a 3D educational visualization, not a validated molecular dynamics engine. Nine guided conceptual demonstrations remain secondary. The two-substance lookup reports unknown/insufficient data for unlisted pairs; it does not predict reactions.
 - Human-body learning now includes normal physiology plus high-level hazard-awareness cards for carbon monoxide, lead, ethanol and corrosive substances. It is not a dose, exposure or diagnosis simulator.
 - Chemistry concepts, element symbols, and 13,806 ordered atomic-number comparison quiz variants; saved XP, answer progress and bookmarks.
 - Approximate formula mass, molarity, normality and dilution-relationship calculators.
