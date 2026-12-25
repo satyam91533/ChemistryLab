@@ -137,7 +137,7 @@ function renderSimulator(){
  byId("simMissionList").innerHTML=reactionRecords.map((r,i)=>'<button class="mission '+(simDone.has(i)?"completed":"")+'" data-sim-mission="'+i+'"><span class="mission-icon">'+(simDone.has(i)?"✓":"⚗")+'</span><span><b>'+escapeHtml(tr(r.name,r.namesHi))+'</b><small>'+escapeHtml(r.type)+'</small></span><span class="mission-mark">'+(simDone.has(i)?"★":"›")+'</span></button>').join("");
 }
 function runSimulation(){
- if(window.Chem3D&&!window.Chem3D.ready()){
+ if(!window.Chem3D||!window.Chem3D.ready()){
   byId("simFeedback").textContent=tr("Add Substance A and B to the 3D beaker before running.","चलाने से पहले पदार्थ A और B को 3D बीकर में डालें।");return;
  }
  const av=byId("simA").value,bv=byId("simB").value;
