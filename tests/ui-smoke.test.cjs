@@ -3,7 +3,7 @@ const root="app/src/main/assets/www/",html=fs.readFileSync(root+"index.html","ut
 const elems=new Map(),storage=new Map();
 function el(id,tag="div"){
  const classes=new Set();
- return {id,tag,value:id==="quizMode"?"concepts":"",innerHTML:"",textContent:"",disabled:false,hidden:false,checked:false,dataset:{},placeholder:"",
+ return {id,tag,value:id==="quizMode"?"concepts":"",innerHTML:"",textContent:"",disabled:false,hidden:false,checked:false,dataset:{},placeholder:"",style:{},
  classList:{toggle:(x,on)=>on?classes.add(x):classes.delete(x),contains:x=>classes.has(x)},
  addEventListener(type,fn){this["on"+type]=fn},getContext(){return new Proxy({}, {get:()=>()=>{},set:()=>true})}};
 }
@@ -27,7 +27,7 @@ get("bodyChemistrySelect").value="1";get("bodyChemistrySelect").onchange();asser
 const raw=fs.readFileSync("study-packs/latest.json","utf8");
 win.onStudyPack(raw,null);assert.equal(JSON.parse(storage.get("chemStudyPack")).questions.length,177);
 win.onStudyPack('{"schema":1,"version":999,"questions":[{"type":"script"}]}',null);assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
-get("reactionA").value="HCl";get("reactionB").value="NaOH";get("findReaction").onclick();assert.match(get("reactionMatch").innerHTML,/HCl/);
+assert.match(get("simMissionList").innerHTML,/Acid–base neutralization/);get("simA").value="hydrochloric acid";get("simB").value="sodium hydroxide";get("runSimulation").onclick();assert.match(get("simEquation").textContent,/HCl/);assert.equal(JSON.parse(storage.get("chemSimDone")).length,1);get("reactionA").value="HCl";get("reactionB").value="NaOH";get("findReaction").onclick();assert.match(get("reactionMatch").innerHTML,/HCl/);
 get("reactionA").value="unknown";get("reactionB").value="mystery";get("findReaction").onclick();assert.match(get("reactionMatch").textContent,/अज्ञात|unknown/);
 win.onStudyPack(null,"network");assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
 console.log("PASS: UI initialization, pagination, filters, comparison, language, notebook, body links and pack update state (mock DOM).");
