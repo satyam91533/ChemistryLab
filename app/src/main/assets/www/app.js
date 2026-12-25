@@ -138,9 +138,9 @@ function runSimulation(){
  if(!match){
   byId("simFeedback").textContent=tr("No verified simulation is available for this pair. This means unknown, not 'no reaction'.","इस जोड़ी का सत्यापित सिमुलेशन उपलब्ध नहीं है। इसका अर्थ अज्ञात है, 'कोई अभिक्रिया नहीं' नहीं।");
   result.textContent=tr("No verified result. Choose a listed lab mission instead; never mix unknown chemicals.","सत्यापित परिणाम नहीं। सूची में दिया लैब मिशन चुनें; अज्ञात रसायन कभी न मिलाएँ।");
-  eq.textContent="—";stage.className="beaker-stage";liquid.className="beaker-liquid";bubbles.innerHTML="";byId("beakerCaption").textContent=tr("No verified model","सत्यापित मॉडल नहीं");return;
+  eq.textContent="—";stage.className="beaker-stage beaker-stage-3d";liquid.className="beaker-liquid";bubbles.innerHTML="";byId("beakerCaption").textContent=tr("No verified model","सत्यापित मॉडल नहीं");window.Chem3D?.reset();return;
  }
- const idx=reactionRecords.indexOf(match);simDone.add(idx);write("chemSimDone",[...simDone]);renderSimulator();
+ const idx=reactionRecords.indexOf(match);window.Chem3D?.run(match);simDone.add(idx);write("chemSimDone",[...simDone]);renderSimulator();
  const kind=match.type.toLowerCase().replace(/[^a-z]+/g,"-");
  stage.className="beaker-stage effect-"+kind+" running";
  liquid.className="beaker-liquid";bubbles.innerHTML=match.type==="Gas evolution"?Array.from({length:9},(_,i)=>'<i style="--n:'+i+'"></i>').join(""):"";
