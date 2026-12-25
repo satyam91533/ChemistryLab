@@ -36,7 +36,7 @@ function add(which){if(which==="A")addedA=true;else addedB=true;setStatus((added
 function run(r){reaction=r||null;if(!r){setStatus("SELECT A REFERENCE MISSION");return}const gas=r.type==="Gas evolution";bubbles=gas?Array.from({length:18},(_,i)=>{const a=i*2.4;return[Math.cos(a)*(.12+(i%4)*.11),-.55+(i%6)*.19,Math.sin(a)*(.12+(i%4)*.11),.035+(i%3)*.012]}):[];crystals=r.type==="Precipitation"?Array.from({length:34},(_,i)=>[(i%7-3)*.15,-.68+Math.floor(i/7)*.045,((i*17)%7-3)*.14,.045]):[];addedA=true;addedB=true;setStatus("REACTION MODEL · "+r.type.toUpperCase())}
 document.getElementById("addSimA")?.addEventListener("click",()=>add("A"));document.getElementById("addSimB")?.addEventListener("click",()=>add("B"));
 const runButton=document.getElementById("runSimulation");runButton?.addEventListener("click",()=>{if(!addedA||!addedB){setStatus("ADD BOTH SUBSTANCES FIRST");return}});
-window.Chem3D={add,run,reset(){addedA=false;addedB=false;reaction=null;bubbles=[];crystals=[];setStatus("ADD A SUBSTANCE")}};
+window.Chem3D={add,run,ready(){return addedA&&addedB},reset(){addedA=false;addedB=false;reaction=null;bubbles=[];crystals=[];setStatus("ADD A SUBSTANCE")}};
 let down=false,px=0,py=0,lastPinch=0;
 canvas.addEventListener("pointerdown",e=>{down=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener("pointermove",e=>{if(!down)return;rot+=(e.clientX-px)*.009;tilt=Math.max(-.5,Math.min(.5,tilt+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
