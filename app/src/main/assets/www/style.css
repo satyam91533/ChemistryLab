@@ -56,3 +56,7 @@
 .sim3d-hud span{font-size:9px;font-weight:900;letter-spacing:1px;color:#176c67;background:#ffffffc9;border:1px solid #c5e4df;border-radius:20px;padding:6px 9px;backdrop-filter:blur(8px)}
 .beaker-stage-3d .beaker-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;margin:0;color:#47716e;background:#ffffffa8;padding:6px 10px;font-size:10px;pointer-events:none}
 @media(max-width:380px){.sim-add-row .secondary{font-size:10px;padding:10px 5px}.beaker-stage-3d{height:300px}}
+
+/* 0.8.0 — clear and restart experiment state */
+.sim-reset{margin:8px 0 0;background:#f2f6f7;color:#47616c;border:1px solid var(--line)}
+.sim-add-row .secondary.added{background:#dcf5e9;color:#176b50;border-color:#8ed3b2}
