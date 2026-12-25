@@ -31,7 +31,9 @@ if(reaction){for(const c of crystals)draw(crystalMesh,[.86,.88,.8,1],.96,transla
 if(addedA){for(let i=0;i<7;i++){const a=i*2.4;draw(sphereMesh,[.42,.77,.95,1],.9,translate(Math.cos(a+tick*(.12+stir*.75))*.43,-.28+Math.sin(a)*.06+Math.sin(tick*1.5+i)*.025,Math.sin(a+tick*(.12+stir*.75))*.43,.10,.10,.10));}}
 if(addedB){for(let i=0;i<7;i++){const a=i*2.4+1;draw(sphereMesh,[.97,.67,.35,1],.92,translate(Math.cos(a-tick*(.1+stir*.65))*.45,-.13+Math.sin(a)*.07+Math.sin(tick*1.35+i)*.022,Math.sin(a-tick*(.1+stir*.65))*.45,.095,.095,.095));}}
 requestAnimationFrame(render)}
-function setStatus(t){if(status)status.textContent=t}\nfunction stir(){stirUntil=performance.now()+4500;setStatus("STIRRING · VISUAL MODEL")}\nfunction setTemperature(value){thermal=Math.max(-1,Math.min(1,value));setStatus(thermal>0?"WARM · VISUAL ONLY":thermal<0?"COOL · VISUAL ONLY":"ROOM TEMPERATURE · VISUAL MODEL")}
+function setStatus(t){if(status)status.textContent=t}
+function stir(){stirUntil=performance.now()+4500;setStatus("STIRRING · VISUAL MODEL")}
+function setTemperature(value){thermal=Math.max(-1,Math.min(1,value));setStatus(thermal>0?"WARM · VISUAL ONLY":thermal<0?"COOL · VISUAL ONLY":"ROOM TEMPERATURE · VISUAL MODEL")}
 function add(which){if(which==="A")addedA=true;else addedB=true;setStatus((addedA?"A":"—")+" + "+(addedB?"B":"—")+" IN BEAKER")}
 function run(r){reaction=r||null;if(!r){setStatus("SELECT A REFERENCE MISSION");return}const gas=r.type==="Gas evolution";bubbles=gas?Array.from({length:18},(_,i)=>{const a=i*2.4;return[Math.cos(a)*(.12+(i%4)*.11),-.55+(i%6)*.19,Math.sin(a)*(.12+(i%4)*.11),.035+(i%3)*.012]}):[];crystals=r.type==="Precipitation"?Array.from({length:34},(_,i)=>[(i%7-3)*.15,-.68+Math.floor(i/7)*.045,((i*17)%7-3)*.14,.045]):[];addedA=true;addedB=true;setStatus("REACTION MODEL · "+r.type.toUpperCase())}
 document.getElementById("addSimA")?.addEventListener("click",()=>add("A"));document.getElementById("addSimB")?.addEventListener("click",()=>add("B"));
