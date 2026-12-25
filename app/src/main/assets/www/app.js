@@ -161,6 +161,8 @@ function resetSimulator(message=true){
  byId("addSimA").classList.remove("added");
  byId("addSimB").classList.remove("added");
 }
+byId("addSimA").addEventListener("click",()=>byId("addSimA").classList.add("added"));
+byId("addSimB").addEventListener("click",()=>byId("addSimB").classList.add("added"));
 byId("simA").addEventListener("change",()=>resetSimulator(false));
 byId("simB").addEventListener("change",()=>resetSimulator(false));
 byId("resetBeaker").onclick=()=>resetSimulator(true);
