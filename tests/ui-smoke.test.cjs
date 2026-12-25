@@ -27,5 +27,7 @@ get("bodyChemistrySelect").value="1";get("bodyChemistrySelect").onchange();asser
 const raw=fs.readFileSync("study-packs/latest.json","utf8");
 win.onStudyPack(raw,null);assert.equal(JSON.parse(storage.get("chemStudyPack")).questions.length,177);
 win.onStudyPack('{"schema":1,"version":999,"questions":[{"type":"script"}]}',null);assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
+get("reactionA").value="HCl";get("reactionB").value="NaOH";get("findReaction").onclick();assert.match(get("reactionMatch").innerHTML,/HCl/);
+get("reactionA").value="unknown";get("reactionB").value="mystery";get("findReaction").onclick();assert.match(get("reactionMatch").textContent,/unknown/);
 win.onStudyPack(null,"network");assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
 console.log("PASS: UI initialization, pagination, filters, comparison, language, notebook, body links and pack update state (mock DOM).");
