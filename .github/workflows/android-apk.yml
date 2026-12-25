@@ -24,6 +24,7 @@ jobs:
         run: |
           node --check app/src/main/assets/www/data.js
           node --check app/src/main/assets/www/app.js
+          node --check app/src/main/assets/www/sim3d.js
           node tests/core.test.cjs
           node tests/ui-smoke.test.cjs
       - uses: actions/setup-java@v4
