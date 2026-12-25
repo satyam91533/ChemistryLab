@@ -102,7 +102,7 @@ function renderReactions(){
 function findReaction(){
  const a=byId("reactionA").value.trim(),b=byId("reactionB").value.trim(),out=byId("reactionMatch");
  if(!a||!b){out.textContent=tr("Enter both substances. This lookup only checks curated examples.","दोनों पदार्थ भरें। यह खोज केवल चुने हुए उदाहरण जाँचती है।");return}
- const key=s=>normal(s).replace(/\\s+/g,"");
+ const key=s=>normal(s).replace(/\s+/g,"");
  const has=(aliases,value)=>aliases.some(x=>key(x)===key(value));
  const match=reactionRecords.find(r=>(has(r.a,a)&&has(r.b,b))||(has(r.a,b)&&has(r.b,a)));
  if(!match){out.textContent=tr("No verified entry for this exact pair in the current reference set. Result: unknown / insufficient data — not proof that no reaction occurs. Never mix unknown chemicals.","इस सटीक जोड़ी के लिए वर्तमान संदर्भ संग्रह में सत्यापित प्रविष्टि नहीं है। परिणाम: अज्ञात / अपर्याप्त जानकारी — इसका अर्थ यह नहीं कि अभिक्रिया नहीं होती। अज्ञात रसायन कभी न मिलाएँ।");return}
