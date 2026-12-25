@@ -132,6 +132,9 @@ function renderSimulator(){
  byId("simMissionList").innerHTML=reactionRecords.map((r,i)=>'<button class="mission '+(simDone.has(i)?"completed":"")+'" data-sim-mission="'+i+'"><span class="mission-icon">'+(simDone.has(i)?"✓":"⚗")+'</span><span><b>'+escapeHtml(tr(r.name,r.namesHi))+'</b><small>'+escapeHtml(r.type)+'</small></span><span class="mission-mark">'+(simDone.has(i)?"★":"›")+'</span></button>').join("");
 }
 function runSimulation(){
+ if(window.Chem3D&&!window.Chem3D.ready()){
+  byId("simFeedback").textContent=tr("Add Substance A and B to the 3D beaker before running.","चलाने से पहले पदार्थ A और B को 3D बीकर में डालें।");return;
+ }
  const av=byId("simA").value,bv=byId("simB").value;
  const match=reactionRecords.find(r=>(r.a.some(x=>normal(x)===normal(av))&&r.b.some(x=>normal(x)===normal(bv)))||(r.a.some(x=>normal(x)===normal(bv))&&r.b.some(x=>normal(x)===normal(av))));
  const result=byId("simResult"),eq=byId("simEquation"),stage=byId("beakerStage"),liquid=byId("beakerLiquid"),bubbles=byId("beakerBubbles");
@@ -149,7 +152,7 @@ function runSimulation(){
  result.textContent=tr(match.observation,match.observationHi);eq.textContent=match.equation;
 }
 byId("runSimulation").onclick=runSimulation;
-byId("simMissionList").onclick=e=>{const button=e.target.closest("[data-sim-mission]");if(!button)return;const r=reactionRecords[Number(button.dataset.simMission)];byId("simA").value=r.a[0];byId("simB").value=r.b[0];runSimulation()};
+byId("simMissionList").onclick=e=>{const button=e.target.closest("[data-sim-mission]");if(!button)return;const r=reactionRecords[Number(button.dataset.simMission)];byId("simA").value=r.a[0];byId("simB").value=r.b[0];window.Chem3D?.add("A");window.Chem3D?.add("B");runSimulation()};
 function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElementFilters();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();renderSimulator();showOrgan();renderBodyChemistry();packStatus();updateScore();showQuestion()}
 byId("language").onclick=()=>{lang=lang==="en"?"hi":"en";write("chemLang",lang);applyLanguage()};
 byId("compoundCount").textContent=chemicals.length;applyLanguage();
