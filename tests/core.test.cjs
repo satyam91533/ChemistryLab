@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"), fs=require("node:fs"),vm=require("node:vm");
 const root="app/src/main/assets/www/";
 const core=require("../"+root+"core.js");
-const data=vm.runInNewContext(fs.readFileSync(root+"data.js","utf8")+"\n({elements,chemicals,lessons,elementNamesHi,elementUsesHi,bodyChemistry})");
+const data=vm.runInNewContext(fs.readFileSync(root+"data.js","utf8")+"\n({elements,chemicals,lessons,elementNamesHi,elementUsesHi,bodyChemistry,reactionRecords})");
 assert.equal(data.elements.length,118);
 const positions=new Set(data.elements.map(e=>core.position(e[2]).join(",")));
 assert.equal(positions.size,118);
