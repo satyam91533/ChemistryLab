@@ -45,3 +45,14 @@
 .sim-missions{margin:20px 0}.mission-grid{display:grid;gap:9px}.mission{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:11px}.mission-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#e8f2ff;color:#426c9e;font-size:18px;flex:none}.mission>span:nth-child(2){min-width:0;flex:1}.mission b,.mission small{display:block}.mission b{font-size:12px}.mission small{font-size:10px;color:var(--muted);margin-top:4px}.mission-mark{font-size:19px;color:#8a9ba0}.mission.completed{border-color:#8bd2b4;background:#f2fbf6}.mission.completed .mission-icon{background:#d8f5e4;color:#218254}.mission.completed .mission-mark{color:#219a66}
 .lesson-library{border-radius:18px}.lesson-library summary{font-weight:750;color:var(--accent);cursor:pointer}.lesson-library[open] summary{margin-bottom:14px}
 @media(min-width:600px){.mission-grid{grid-template-columns:1fr 1fr}.sim-home-tile{grid-column:span 2}}
+
+/* 0.7.0 — offline WebGL 3D virtual laboratory */
+.sim-add-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.sim-add-row .secondary{margin:0;padding:11px 8px;font-size:12px}
+.beaker-stage-3d{height:340px;background:radial-gradient(ellipse at 50% 48%,#d7f1ef 0,#eaf6f5 48%,#f7fbfa 100%);touch-action:none;position:relative}
+#sim3dCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#sim3dCanvas:active{cursor:grabbing}
+.sim3d-hud{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between;pointer-events:none}
+.sim3d-hud span{font-size:9px;font-weight:900;letter-spacing:1px;color:#176c67;background:#ffffffc9;border:1px solid #c5e4df;border-radius:20px;padding:6px 9px;backdrop-filter:blur(8px)}
+.beaker-stage-3d .beaker-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;margin:0;color:#47716e;background:#ffffffa8;padding:6px 10px;font-size:10px;pointer-events:none}
+@media(max-width:380px){.sim-add-row .secondary{font-size:10px;padding:10px 5px}.beaker-stage-3d{height:300px}}
