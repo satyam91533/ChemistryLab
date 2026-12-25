@@ -60,3 +60,6 @@
 /* 0.8.0 — clear and restart experiment state */
 .sim-reset{margin:8px 0 0;background:#f2f6f7;color:#47616c;border:1px solid var(--line)}
 .sim-add-row .secondary.added{background:#dcf5e9;color:#176b50;border-color:#8ed3b2}
+
+/* 0.8.4 — 3D lab interaction controls */
+.sim3d-tools{position:absolute;z-index:2;left:12px;right:12px;bottom:42px;display:flex;justify-content:center;gap:7px;pointer-events:auto}.sim3d-tools button{border:1px solid #b8d9d5;background:#ffffffdf;color:#175e5a;border-radius:18px;padding:7px 11px;font-size:11px;font-weight:800;box-shadow:0 2px 8px #174a4a12}.sim3d-tools button:active{transform:scale(.96);background:#dff5ed}
