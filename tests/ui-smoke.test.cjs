@@ -13,7 +13,8 @@ const doc={documentElement:{lang:"en"},getElementById:id=>elems.get(id),querySel
 const win={};const context=vm.createContext({document:doc,window:win,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>0,clearTimeout:()=>{},console});
 for(const file of ["data.js","core.js","app.js"])vm.runInContext(fs.readFileSync(root+file,"utf8"),context,{filename:file});
 const get=id=>elems.get(id);
-assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);\nassert.equal(get("compoundCount").textContent,579);
+assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);
+assert.equal(get("compoundCount").textContent,579);
 assert.match(get("periodicGrid").innerHTML,/data-el="118"/);
 assert.match(get("compareResult").innerHTML,/O · Oxygen/);
 assert.equal(get("chemicalList").innerHTML.split('class="list-item"').length-1,60);
