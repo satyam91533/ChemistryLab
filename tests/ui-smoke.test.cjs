@@ -4,7 +4,7 @@ const elems=new Map(),storage=new Map();
 function el(id,tag="div"){
  const classes=new Set();
  return {id,tag,value:id==="quizMode"?"concepts":"",innerHTML:"",textContent:"",disabled:false,hidden:false,checked:false,dataset:{},placeholder:"",style:{},
- classList:{toggle:(x,on)=>on?classes.add(x):classes.delete(x),contains:x=>classes.has(x)},
+ classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),toggle:(x,on)=>on?classes.add(x):classes.delete(x),contains:x=>classes.has(x)},
  addEventListener(type,fn){this["on"+type]=fn},getContext(){return new Proxy({}, {get:()=>()=>{},set:()=>true})}};
 }
 for(const m of html.matchAll(/<([a-z][a-z0-9]*)[^>]*\sid="([^"]+)"/gi))elems.set(m[2],el(m[2],m[1]));
@@ -13,7 +13,7 @@ const doc={documentElement:{lang:"en"},getElementById:id=>elems.get(id),querySel
 const win={};const context=vm.createContext({document:doc,window:win,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>0,clearTimeout:()=>{},console});
 for(const file of ["data.js","core.js","app.js"])vm.runInContext(fs.readFileSync(root+file,"utf8"),context,{filename:file});
 const get=id=>elems.get(id);
-assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);
+assert.match(html,/id="resetBeaker"/);assert.match(html,/id="sim3dCanvas"/);assert.match(html,/src="sim3d.js"/);assert.match(sim3d,/getContext\("webgl"/);assert.match(sim3d,/pointermove/);assert.match(sim3d,/wheel/);assert.match(sim3d,/ready\(\)/);
 assert.equal(get("compoundCount").textContent,579);
 assert.match(get("periodicGrid").innerHTML,/data-el="118"/);
 assert.match(get("compareResult").innerHTML,/O · Oxygen/);
@@ -28,7 +28,7 @@ get("bodyChemistrySelect").value="1";get("bodyChemistrySelect").onchange();asser
 const raw=fs.readFileSync("study-packs/latest.json","utf8");
 win.onStudyPack(raw,null);assert.equal(JSON.parse(storage.get("chemStudyPack")).questions.length,177);
 win.onStudyPack('{"schema":1,"version":999,"questions":[{"type":"script"}]}',null);assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
-assert.match(get("simMissionList").innerHTML,/उदासीनीकरण|Acid–base neutralization/);get("simA").value="hydrochloric acid";get("simB").value="sodium hydroxide";get("runSimulation").onclick();assert.match(get("simEquation").textContent,/HCl/);assert.equal(JSON.parse(storage.get("chemSimDone")).length,1);get("reactionA").value="HCl";get("reactionB").value="NaOH";get("findReaction").onclick();assert.match(get("reactionMatch").innerHTML,/HCl/);
+assert.match(get("simMissionList").innerHTML,/उदासीनीकरण|Acid–base neutralization/);get("simA").value="hydrochloric acid";get("simB").value="sodium hydroxide";get("runSimulation").onclick();assert.match(get("simEquation").textContent,/HCl/);get("resetBeaker").onclick();assert.equal(get("simEquation").textContent,"—");assert.match(get("simResult").textContent,/Beaker cleared/);assert.equal(JSON.parse(storage.get("chemSimDone")).length,1);get("reactionA").value="HCl";get("reactionB").value="NaOH";get("findReaction").onclick();assert.match(get("reactionMatch").innerHTML,/HCl/);
 get("reactionA").value="unknown";get("reactionB").value="mystery";get("findReaction").onclick();assert.match(get("reactionMatch").textContent,/अज्ञात|unknown/);
 win.onStudyPack(null,"network");assert.equal(JSON.parse(storage.get("chemStudyPack")).version,2);
 console.log("PASS: UI initialization, pagination, filters, comparison, language, notebook, body links and pack update state (mock DOM).");
