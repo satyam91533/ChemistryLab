@@ -15,7 +15,7 @@ const elementName=e=>tr(e[1],elementNamesHi[e[2]-1]);
 const elementUse=e=>tr(e[5],elementUsesHi[e[2]-1]);
 const elementSearchText=e=>[...e,elementNamesHi[e[2]-1],elementUsesHi[e[2]-1]].join(" ");
 const locationText=e=>{const l=ChemCore.elementLocation(e[2]);return tr("Period ","आवर्त ")+l.period+" · "+(l.group===null?categoryLabel(e[4]):tr("Group ","समूह ")+l.group)};
-function updateScore(){byId("xpHome").textContent=score.xp;byId("quizScore").textContent=score.xp+" XP";byId("quizProgress").textContent=score.correct+"/"+score.answered+" "+tr("correct","सही")}
+function updateScore(){if(byId("xpHome"))byId("xpHome").textContent=score.xp;if(byId("quizScore"))byId("quizScore").textContent=score.xp+" XP";if(byId("quizProgress"))byId("quizProgress").textContent=score.correct+"/"+score.answered+" "+tr("correct","सही")}
 function navigate(id){if(!byId(id)||!byId(id).classList.contains("screen"))return;currentScreen=id;$$(".screen").forEach(x=>x.classList.toggle("active",x.id===id));$$("nav button").forEach(x=>x.classList.toggle("selected",x.dataset.go===id));if(id==="saved")renderSaved();if(id==="lab")drawLab();window.scrollTo(0,0)}
 window.chemBack=()=>{if(currentScreen==="home")return false;navigate("home");return true};
 document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)navigate(go.dataset.go);const s=e.target.closest("[data-save]");if(s){toggleSave(s.dataset.save);renderElementDetail();renderChemicals();renderSaved();}});
@@ -109,7 +109,48 @@ function findReaction(){
  out.innerHTML='<strong>'+escapeHtml(tr(match.name,match.namesHi))+'</strong><p><b>'+tr("Equation","समीकरण")+':</b> '+escapeHtml(match.equation)+'</p><p><b>'+tr("Observation","अवलोकन")+':</b> '+escapeHtml(tr(match.observation,match.observationHi))+'</p><p>'+escapeHtml(tr(match.note,match.noteHi))+'</p>';
 }
 byId("findReaction").onclick=findReaction;
-function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElementFilters();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();showOrgan();renderBodyChemistry();packStatus();updateScore();showQuestion()}
+const simDone=new Set(read("chemSimDone",[]));
+function simChoices(){
+ const seen=new Set(),out=[];
+ reactionRecords.forEach(r=>[r.a,r.b].forEach(a=>{
+  const value=a[0],k=normal(value);if(seen.has(k))return;seen.add(k);
+  const formula=a.length>1?a[a.length-1]:"";
+  out.push({value,label:formula&&formula.toLowerCase()!==value.toLowerCase()?value+" · "+formula:value});
+ }));
+ return out;
+}
+function renderSimulator(){
+ const choices=simChoices(),a=byId("simA"),b=byId("simB");
+ const oldA=a.value,oldB=b.value;
+ const opts=choices.map(x=>'<option value="'+escapeHtml(x.value)+'">'+escapeHtml(x.label)+'</option>').join("");
+ a.innerHTML=opts;b.innerHTML=opts;
+ a.value=choices.some(x=>x.value===oldA)?oldA:(choices[0]?.value||"");
+ b.value=choices.some(x=>x.value===oldB)?oldB:(choices[1]?.value||choices[0]?.value||"");
+ byId("simProgress").textContent=simDone.size+" / "+reactionRecords.length;
+ byId("simProgressBar").style.width=(simDone.size/reactionRecords.length*100)+"%";
+ byId("simLevel").textContent=String(Math.min(8,Math.floor(simDone.size/2)+1)).padStart(2,"0");
+ byId("simMissionList").innerHTML=reactionRecords.map((r,i)=>'<button class="mission '+(simDone.has(i)?"completed":"")+'" data-sim-mission="'+i+'"><span class="mission-icon">'+(simDone.has(i)?"✓":"⚗")+'</span><span><b>'+escapeHtml(tr(r.name,r.namesHi))+'</b><small>'+escapeHtml(r.type)+'</small></span><span class="mission-mark">'+(simDone.has(i)?"★":"›")+'</span></button>').join("");
+}
+function runSimulation(){
+ const av=byId("simA").value,bv=byId("simB").value;
+ const match=reactionRecords.find(r=>(r.a.some(x=>normal(x)===normal(av))&&r.b.some(x=>normal(x)===normal(bv)))||(r.a.some(x=>normal(x)===normal(bv))&&r.b.some(x=>normal(x)===normal(av))));
+ const result=byId("simResult"),eq=byId("simEquation"),stage=byId("beakerStage"),liquid=byId("beakerLiquid"),bubbles=byId("beakerBubbles");
+ if(!match){
+  byId("simFeedback").textContent=tr("No verified simulation is available for this pair. This means unknown, not 'no reaction'.","इस जोड़ी का सत्यापित सिमुलेशन उपलब्ध नहीं है। इसका अर्थ अज्ञात है, 'कोई अभिक्रिया नहीं' नहीं।");
+  result.textContent=tr("No verified result. Choose a listed lab mission instead; never mix unknown chemicals.","सत्यापित परिणाम नहीं। सूची में दिया लैब मिशन चुनें; अज्ञात रसायन कभी न मिलाएँ।");
+  eq.textContent="—";stage.className="beaker-stage";liquid.className="beaker-liquid";bubbles.innerHTML="";byId("beakerCaption").textContent=tr("No verified model","सत्यापित मॉडल नहीं");return;
+ }
+ const idx=reactionRecords.indexOf(match);simDone.add(idx);write("chemSimDone",[...simDone]);renderSimulator();
+ const kind=match.type.toLowerCase().replace(/[^a-z]+/g,"-");
+ stage.className="beaker-stage effect-"+kind+" running";
+ liquid.className="beaker-liquid";bubbles.innerHTML=match.type==="Gas evolution"?Array.from({length:9},(_,i)=>'<i style="--n:'+i+'"></i>').join(""):"";
+ byId("beakerCaption").textContent=tr(match.type,match.type==="Gas evolution"?"गैस बनना":match.type==="Precipitation"?"अवक्षेपण":match.type==="Neutralization"?"उदासीनीकरण":match.type==="Oxidation"?"ऑक्सीकरण":match.type);
+ byId("simFeedback").textContent=tr("Simulation complete · Lab mission saved on this device.","सिमुलेशन पूरा · लैब मिशन इस डिवाइस पर सहेजा गया।");
+ result.textContent=tr(match.observation,match.observationHi);eq.textContent=match.equation;
+}
+byId("runSimulation").onclick=runSimulation;
+byId("simMissionList").onclick=e=>{const button=e.target.closest("[data-sim-mission]");if(!button)return;const r=reactionRecords[Number(button.dataset.simMission)];byId("simA").value=r.a[0];byId("simB").value=r.b[0];runSimulation()};
+function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElementFilters();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();renderSimulator();showOrgan();renderBodyChemistry();packStatus();updateScore();showQuestion()}
 byId("language").onclick=()=>{lang=lang==="en"?"hi":"en";write("chemLang",lang);applyLanguage()};
 byId("compoundCount").textContent=chemicals.length;applyLanguage();
 
