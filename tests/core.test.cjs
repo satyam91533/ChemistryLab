@@ -31,5 +31,8 @@ for(const entry of data.chemicals) assert(core.formulaMass(entry[1],weights)>0,e
 const latest=JSON.parse(fs.readFileSync("study-packs/latest.json","utf8"));
 assert.equal(core.validatePack(latest).questions.length,177);
 assert.equal(latest.version,2);
-assert.equal(data.bodyChemistry.length,6);
+assert.equal(data.bodyChemistry.length,10);
+assert.equal(data.reactionRecords.length,8);
+assert(data.reactionRecords.some(r=>r.equation.includes("HCl + NaOH")));
+assert(data.reactionRecords.every(r=>Array.isArray(r.a)&&Array.isArray(r.b)&&r.equation));
 console.log("PASS:",data.elements.length,"elements,",data.chemicals.length,"compound cards,",pairs.size,"ordered atomic-number quiz variants,",data.lessons.length,"virtual models.");
