@@ -117,6 +117,11 @@ function simChoices(){
   const formula=a.length>1?a[a.length-1]:"";
   out.push({value,label:formula&&formula.toLowerCase()!==value.toLowerCase()?value+" · "+formula:value});
  }));
+ // Offer every real compound reference in the offline library; only curated reaction pairs return a reaction result.
+ chemicals.filter(c=>c[2]!=="Dipeptide (formula model)").forEach(c=>{
+  const value=c[0],k=normal(value);if(seen.has(k))return;seen.add(k);
+  out.push({value,label:value+" · "+c[1]});
+ });
  return out;
 }
 function renderSimulator(){
