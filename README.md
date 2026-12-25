@@ -1,11 +1,12 @@
-# Chemistry Lab — Android 0.4.0
+# Chemistry Lab — Android 0.5.0
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
 ## What is included
 - Scrollable, color-coded 18-column periodic table with all 118 elements, search, approximate atomic masses and educational uses.
 - 579 compound/formula reference cards (179 existing and newly added compound/mineral/polymer-unit references plus 400 distinct ordered dipeptide formula models) and 118 element cards; paginated, searchable, and filterable. The dipeptides are structural classroom examples, not independently verified practical reactions.
-- Nine interactive conceptual virtual demonstrations and six curated reaction concept cards. No arbitrary reaction predictions or human exposure simulation.
+- Nine interactive conceptual virtual demonstrations, six reaction concept cards and eight curated reaction-reference records. The two-substance lookup reports unknown/insufficient data for unlisted pairs; it does not predict reactions.
+- Human-body learning now includes normal physiology plus high-level hazard-awareness cards for carbon monoxide, lead, ethanol and corrosive substances. It is not a dose, exposure or diagnosis simulator.
 - Chemistry concepts, element symbols, and 13,806 ordered atomic-number comparison quiz variants; saved XP, answer progress and bookmarks.
 - Approximate formula mass, molarity, normality and dilution-relationship calculators.
 - Seven human anatomy/safety cards, six normal physiology chemistry lessons with organ highlights, and a selectable illustrated body model.
@@ -33,3 +34,7 @@ Run `node tests/core.test.cjs` for basic data, position, comparison-variant, for
 
 ## Scope
 Learning models are illustrative, not experimentally validated simulations. The library exceeds 500 educational reference cards, predominantly because 400 are calculated dipeptide sequence/formula models rather than curated independent use profiles. No arbitrary mixing or human-exposure prediction is offered. The 13,806 count is quiz variants, not verified chemical reactions. Content is educational, not a substitute for supervised practical work, safety data sheets, or medical help.
+
+
+## 0.5.0 scope note
+The reaction lookup contains eight curated example records, not 10,000 verified reactions. The body section is an educational organ/chemical-impact reference, not a realistic exposure simulator. The chemical library still contains generated dipeptide formula models among its 579 cards, so the count is not 579 independently curated compounds. Full Hindi translation, secure signed content manifests, a production-signed APK and physical Android device testing remain outstanding.
