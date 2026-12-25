@@ -169,7 +169,6 @@ function resetSimulator(message=true){
 byId("addSimA").addEventListener("click",()=>byId("addSimA").classList.add("added"));
 byId("addSimB").addEventListener("click",()=>byId("addSimB").classList.add("added"));
 byId("simA").addEventListener("change",()=>resetSimulator(false));
-byId("simA").addEventListener("change",()=>resetSimulator(false));
 byId("simB").addEventListener("change",()=>resetSimulator(false));
 byId("addSimA").addEventListener("click",()=>{window.Chem3D?.add("A");byId("addSimA").classList.add("added");byId("simFeedback").textContent=tr("Substance A added to the 3D beaker.","पदार्थ A को 3D बीकर में डाल दिया गया।")});
 byId("addSimB").addEventListener("click",()=>{window.Chem3D?.add("B");byId("addSimB").classList.add("added");byId("simFeedback").textContent=tr("Substance B added to the 3D beaker.","पदार्थ B को 3D बीकर में डाल दिया गया।")});
