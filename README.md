@@ -1,4 +1,4 @@
-# Chemistry Lab — Android 0.5.0
+# Chemistry Lab — Android 0.6.0
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
@@ -38,3 +38,12 @@ Learning models are illustrative, not experimentally validated simulations. The 
 
 ## 0.5.0 scope note
 The reaction lookup contains eight curated example records, not 10,000 verified reactions. The body section is an educational organ/chemical-impact reference, not a realistic exposure simulator. The chemical library still contains generated dipeptide formula models among its 579 cards, so the count is not 579 independently curated compounds. Full Hindi translation, secure signed content manifests, a production-signed APK and physical Android device testing remain outstanding.
+
+
+## Version 0.6.0 — simulator-first redesign
+- The home screen now leads with a virtual chemistry simulator rather than quiz/challenge content.
+- Select two substances from the curated reference set, run a visual beaker simulation, view the classroom equation and observation, and complete offline lab missions.
+- Completed missions and simulator level progress are stored locally on the device.
+- Unlisted pairs are reported as unknown/insufficient verified data; no reaction is invented and users are warned not to mix unknown chemicals.
+- Quiz/challenge entry points were removed from the main home screen and bottom navigation. Guided conceptual models remain available as a secondary section.
+- This remains an educational visual model, not a real chemistry engine, real-world procedure, or exposure simulator.
