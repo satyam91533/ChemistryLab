@@ -1,11 +1,11 @@
-# Chemistry Lab — Android 0.6.0
+# Chemistry Lab — Android 0.7.0
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
 ## What is included
 - Scrollable, color-coded 18-column periodic table with all 118 elements, search, approximate atomic masses and educational uses.
 - 579 compound/formula reference cards (179 existing and newly added compound/mineral/polymer-unit references plus 400 distinct ordered dipeptide formula models) and 118 element cards; paginated, searchable, and filterable. The dipeptides are structural classroom examples, not independently verified practical reactions.
-- Nine interactive conceptual virtual demonstrations, six reaction concept cards and eight curated reaction-reference records. The two-substance lookup reports unknown/insufficient data for unlisted pairs; it does not predict reactions.
+- Offline WebGL 3D virtual beaker with drag-to-rotate, pinch/wheel zoom, two-substance add controls, and 8 curated reaction-reference visual models. This is a 3D educational visualization, not a validated molecular dynamics engine. Nine guided conceptual demonstrations remain secondary. The two-substance lookup reports unknown/insufficient data for unlisted pairs; it does not predict reactions.
 - Human-body learning now includes normal physiology plus high-level hazard-awareness cards for carbon monoxide, lead, ethanol and corrosive substances. It is not a dose, exposure or diagnosis simulator.
 - Chemistry concepts, element symbols, and 13,806 ordered atomic-number comparison quiz variants; saved XP, answer progress and bookmarks.
 - Approximate formula mass, molarity, normality and dilution-relationship calculators.
@@ -13,7 +13,7 @@ An offline-first chemistry learning studio for Android 6.0 and newer.
 - English/Hindi navigation, periodic table element names and uses, family filters and comparison, virtual lesson text, body anatomy and quiz prompts. Compound names and detailed reference content remain partly English.
 - Offline data-only quiz pack updates, manual import, and optional HTTPS check at launch. Nine lesson-specific practical notebooks are saved locally. See `study-packs/latest.json`.
 
-## APK
+## 0.7.0 3D simulator\nThe main simulator now renders a real-time WebGL 3D beaker locally without a network dependency. Users can rotate the beaker, zoom, add both selected substances, and run only a curated reaction record. Bubbles/precipitate are illustrative visuals tied to the selected reference category. Unsupported WebGL devices show a fallback message; physical device compatibility still needs testing.\n\n## APK
 Use **Actions → Build Android APK**. Open the completed run and download `ChemistryLab-debug-apk`. Extract `app-debug.apk` from the ZIP. Debug build is an educational preview, not a production release.
 
 ## Update support
