@@ -243,7 +243,7 @@ let tripeptideModelCount=0;
 for(const a of aminoFormulaRows)for(const b of aminoFormulaRows)for(const d of aminoFormulaRows){
  if(tripeptideModelCount>=1000)break;
  const counts=a.slice(1).map((n,i)=>n+b[i+1]+d[i+1]-(i===1?4:i===3?2:0));
- const formula=counts.map((n,i)=>n===0?:"CHNOS"[i]+(n===1?"":n)).join("");
+ const formula=counts.map((n,i)=>n===0?"":"CHNOS"[i]+(n===1?"":n)).join("");
  chemicals.push([a[0]+"–"+b[0]+"–"+d[0],formula,"Tripeptide (formula model)",
  "Ordered three-amino-acid sequence; explore molecular formula, composition and sequence isomerism.",
  "Theoretical structural formula model only; not an experimentally verified compound record or a preparation instruction."]);
