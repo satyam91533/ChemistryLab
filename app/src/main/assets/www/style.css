@@ -5,3 +5,43 @@
 .update-check{display:flex;align-items:center;gap:10px;margin:12px 0}.update-check input{width:20px;height:20px;margin:0;flex:none}
 
 #labNotes{width:100%;max-width:100%;padding:12px;border:1px solid #b6cbd0;border-radius:12px;font:inherit;resize:vertical;box-sizing:border-box}#saveLabNotes{margin:12px 0}.organ.chem-linked{box-shadow:0 0 0 3px #48b3a0,0 0 18px #48b3a080}.organ.active{outline:2px solid #403a8a}
+
+
+/* Chemistry Lab 0.6 — simulator-first game-like lab */
+.sim-home-tile{grid-column:1/-1;min-height:150px;background:linear-gradient(135deg,#102d45,#145a5b);color:#fff;border:0;position:relative;overflow:hidden}
+.sim-home-tile:after{content:"⚗";position:absolute;right:22px;bottom:-16px;font-size:104px;color:#ffffff18;transform:rotate(12deg)}
+.sim-home-tile small{color:#c3e6e2}
+.sim-home-tile .tile-icon{background:#ffffff20;color:#a7f4d4}
+.sim-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px;border-radius:22px;background:linear-gradient(125deg,#102b43,#135c5b);color:#fff;box-shadow:0 10px 28px #153b4420}
+.sim-top h2{font-size:23px;margin:7px 0 5px}.sim-top p{font-size:12px;line-height:1.45;color:#c4e1df;margin:0;max-width:245px}
+.sim-kicker{font-size:9px;font-weight:850;letter-spacing:1.5px;color:#8fe5c7}
+.sim-level{width:68px;height:68px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff18;border:1px solid #ffffff30;flex:none}
+.sim-level strong{font-size:27px;line-height:1}.sim-level small{font-size:8px;letter-spacing:1px;color:#c3e6e2;margin-top:5px}
+.sim-progress{padding:14px 2px 6px}.sim-progress>div:first-child{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.sim-progress b{color:var(--accent)}
+.progress-track{height:8px;background:#dce8e7;border-radius:10px;overflow:hidden}.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#21a58e,#8adbb0);border-radius:10px;transition:width .4s}
+.sim-controls{border-radius:20px;padding:17px}.sim-step{display:flex;align-items:center;gap:11px;margin-bottom:14px}.sim-step>span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e2f3ee;color:#087268;font-weight:900;font-size:13px;flex:none}.sim-step b,.sim-step small{display:block}.sim-step b{font-size:15px}.sim-step small{font-size:11px;color:var(--muted);margin-top:3px}
+.sim-run{background:linear-gradient(100deg,#08756e,#159b83);box-shadow:0 6px 14px #0d8a7528;margin-top:14px}
+.sim-beaker-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:14px 0;box-shadow:0 4px 15px #163c4209}
+.sim-beaker-head{padding:16px 17px 0;display:flex;justify-content:space-between;align-items:center}.sim-beaker-head h2{margin:5px 0;font-size:19px}
+.live-pill{display:flex;align-items:center;gap:6px;border-radius:20px;background:#e6f7ef;color:#187455;padding:6px 9px;font-size:9px;font-weight:850;letter-spacing:.6px}.live-pill i{width:6px;height:6px;border-radius:50%;background:#25ad75;box-shadow:0 0 0 4px #25ad7520}
+.beaker-stage{height:270px;margin:5px 12px 0;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 45%,#d9f2ef 0,#edf7f6 45%,#f6faf9 100%)}
+.beaker-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:#68c9b433;filter:blur(20px)}
+.beaker{width:132px;height:174px;position:relative;z-index:1;border:4px solid #8eb8bb;border-top:0;border-radius:5px 5px 28px 28px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);background:#ffffff45;box-shadow:inset 8px 0 15px #ffffff90,8px 10px 18px #174a4a12;overflow:hidden}
+.beaker:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#91bfc0}
+.beaker-liquid{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(90deg,#67c9c2aa,#9be2d2cc,#65c0c2aa);border-top:2px solid #5caeb1;transition:background .5s,height .5s}
+.beaker-shine{position:absolute;left:15px;top:23px;width:9px;height:105px;border-radius:9px;background:#ffffff80;z-index:3}
+.beaker-bubbles{position:absolute;inset:0;z-index:2;pointer-events:none}.beaker-bubbles i{position:absolute;bottom:12px;left:calc(18px + var(--n)*11px);width:7px;height:7px;border:1px solid #ffffffc9;border-radius:50%;background:#b9f7edaa;animation:lab-bubble 1.8s ease-in infinite;animation-delay:calc(var(--n)*-.17s)}
+@keyframes lab-bubble{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translateY(-140px) scale(1.25);opacity:0}}
+.beaker-base{width:160px;height:9px;border-radius:50%;background:#8aabad55;margin-top:5px;filter:blur(2px)}
+.beaker-caption{z-index:1;margin-top:10px;font-size:11px;color:#497273;font-weight:750;letter-spacing:.3px}
+.effect-gas-evolution .beaker-liquid{background:linear-gradient(90deg,#83d9d2aa,#b7f2dfcc,#7ac9c5aa)}
+.effect-precipitation .beaker-liquid{background:linear-gradient(90deg,#dce8df,#f8fff5,#dce8df)}
+.effect-neutralization .beaker-liquid{background:linear-gradient(90deg,#9bcfc9,#d8eee3,#9bcfc9)}
+.effect-oxidation .beaker-liquid{background:linear-gradient(90deg,#b77c4e,#d6a16b,#a96e46)}
+.effect-biochemical-oxidation .beaker-liquid{background:linear-gradient(90deg,#e6b95d,#f4e5a2,#d9a84c)}
+.effect-photochemical-synthesis .beaker-liquid{background:linear-gradient(90deg,#72c88e,#c6e9a3,#70c68c)}
+.effect-precipitation .beaker-liquid:after{content:"";position:absolute;bottom:0;left:0;right:0;height:22%;background:radial-gradient(circle,#b5b6a5 2px,transparent 3px) 0 0/13px 10px}
+.sim-result{padding:15px 17px 17px}.sim-equation{padding:12px;margin-top:10px;border-radius:12px;background:#102d43;color:#e0fff4;text-align:center;font-weight:800;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.sim-missions{margin:20px 0}.mission-grid{display:grid;gap:9px}.mission{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:15px;padding:11px}.mission-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#e8f2ff;color:#426c9e;font-size:18px;flex:none}.mission>span:nth-child(2){min-width:0;flex:1}.mission b,.mission small{display:block}.mission b{font-size:12px}.mission small{font-size:10px;color:var(--muted);margin-top:4px}.mission-mark{font-size:19px;color:#8a9ba0}.mission.completed{border-color:#8bd2b4;background:#f2fbf6}.mission.completed .mission-icon{background:#d8f5e4;color:#218254}.mission.completed .mission-mark{color:#219a66}
+.lesson-library{border-radius:18px}.lesson-library summary{font-weight:750;color:var(--accent);cursor:pointer}.lesson-library[open] summary{margin-bottom:14px}
+@media(min-width:600px){.mission-grid{grid-template-columns:1fr 1fr}.sim-home-tile{grid-column:span 2}}
