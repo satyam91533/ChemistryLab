@@ -94,7 +94,21 @@ byId("quizMode").onchange=()=>showQuestion();byId("quizCard").onclick=e=>{if(e.t
 function packStatus(){byId("packStatus").textContent=pack?tr("Study pack","अध्ययन पैक")+" v"+pack.version+" · "+pack.questions.length+" "+tr("questions","प्रश्न"):tr("No imported study pack. Built-in content is available offline.","कोई बाहरी पैक नहीं। मूल सामग्री ऑफलाइन उपलब्ध है।")}
 byId("packFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>250000)throw Error("Pack exceeds 250 KB");let p=ChemCore.validatePack(JSON.parse(await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("Could not read study pack"));reader.readAsText(file)})));if(pack&&p.version<=pack.version)throw Error("Choose a newer pack version");if(!write("chemStudyPack",p))throw Error("Could not save pack");pack=p;packIndex=0;packStatus();if(byId("quizMode").value==="pack")showQuestion();byId("importStatus").textContent=tr("Pack imported successfully.","पैक आयात हो गया।")}catch(err){byId("importStatus").textContent=err.message}finally{byId("packFile").value=""}};
 byId("clearPack").onclick=()=>{if(!write("chemStudyPack",null)){byId("importStatus").textContent="Could not remove pack";return}pack=null;packStatus();if(byId("quizMode").value==="pack")showQuestion();byId("importStatus").textContent=tr("Imported pack removed.","पैक हटा दिया गया।")};
-function renderReactions(){byId("reactionList").innerHTML=reactionConcepts.map(r=>'<article class="list-item"><h3>'+escapeHtml(r[0])+'</h3><span class="pill">'+escapeHtml(r[1])+'</span><p><b>'+tr("Observation","अवलोकन")+':</b> '+escapeHtml(r[2])+'</p><p>'+escapeHtml(r[3])+'</p></article>').join("")}
+function renderReactions(){
+ const list=byId("reactionList");
+ list.innerHTML=reactionRecords.map(r=>'<article class="list-item"><div class="item-head"><h3>'+escapeHtml(tr(r.name,r.namesHi))+'</h3></div><span class="pill">'+escapeHtml(r.type)+'</span><p><b>'+tr("Equation","समीकरण")+':</b> '+escapeHtml(r.equation)+'</p><p><b>'+tr("Observation","अवलोकन")+':</b> '+escapeHtml(tr(r.observation,r.observationHi))+'</p><p>'+escapeHtml(tr(r.note,r.noteHi))+'</p></article>').join("")+
+ reactionConcepts.map(r=>'<article class="list-item"><h3>'+escapeHtml(r[0])+'</h3><span class="pill">'+escapeHtml(r[1])+'</span><p><b>'+tr("Observation","अवलोकन")+':</b> '+escapeHtml(r[2])+'</p><p>'+escapeHtml(r[3])+'</p></article>').join("");
+}
+function findReaction(){
+ const a=byId("reactionA").value.trim(),b=byId("reactionB").value.trim(),out=byId("reactionMatch");
+ if(!a||!b){out.textContent=tr("Enter both substances. This lookup only checks curated examples.","दोनों पदार्थ भरें। यह खोज केवल चुने हुए उदाहरण जाँचती है।");return}
+ const key=s=>normal(s).replace(/\\s+/g,"");
+ const has=(aliases,value)=>aliases.some(x=>key(x)===key(value));
+ const match=reactionRecords.find(r=>(has(r.a,a)&&has(r.b,b))||(has(r.a,b)&&has(r.b,a)));
+ if(!match){out.textContent=tr("No verified entry for this exact pair in the current reference set. Result: unknown / insufficient data — not proof that no reaction occurs. Never mix unknown chemicals.","इस सटीक जोड़ी के लिए वर्तमान संदर्भ संग्रह में सत्यापित प्रविष्टि नहीं है। परिणाम: अज्ञात / अपर्याप्त जानकारी — इसका अर्थ यह नहीं कि अभिक्रिया नहीं होती। अज्ञात रसायन कभी न मिलाएँ।");return}
+ out.innerHTML='<strong>'+escapeHtml(tr(match.name,match.namesHi))+'</strong><p><b>'+tr("Equation","समीकरण")+':</b> '+escapeHtml(match.equation)+'</p><p><b>'+tr("Observation","अवलोकन")+':</b> '+escapeHtml(tr(match.observation,match.observationHi))+'</p><p>'+escapeHtml(tr(match.note,match.noteHi))+'</p>';
+}
+byId("findReaction").onclick=findReaction;
 function applyLanguage(){document.documentElement.lang=lang;$$("[data-en][data-hi]").forEach(x=>x.textContent=x.dataset[lang]);$$("[data-placeholder-hi]").forEach(x=>{if(!x.dataset.placeholderEn)x.dataset.placeholderEn=x.placeholder;x.placeholder=lang==="hi"?x.dataset.placeholderHi:x.dataset.placeholderEn});byId("language").textContent=lang==="hi"?"English":"हिंदी";renderCategory();renderElementFilters();renderElements();renderElementDetail();renderChemicals();renderSaved();renderLesson();renderReactions();showOrgan();renderBodyChemistry();packStatus();updateScore();showQuestion()}
 byId("language").onclick=()=>{lang=lang==="en"?"hi":"en";write("chemLang",lang);applyLanguage()};
 byId("compoundCount").textContent=chemicals.length;applyLanguage();
