@@ -17,6 +17,7 @@ An offline-first chemistry learning studio for Android 6.0 and newer.
 - Added an explicit Empty Beaker control so a learner can reset the visual experiment without leaving the simulator.
 - Changing either selected substance now clears the previous beaker state, result and equation; both current selections must be added again.
 - Mission shortcuts visibly mark both substances as added before running.
+- The simulator selectors now include the offline compound-reference library as well as the curated mission substances. Only the small curated reaction set has known visual outcomes; unlisted pairs are explicitly reported as unknown rather than guessed.
 
 ## 0.7.0 3D simulator\nThe main simulator now renders a real-time WebGL 3D beaker locally without a network dependency. Users can rotate the beaker, zoom, add both selected substances, and run only a curated reaction record. Bubbles/precipitate are illustrative visuals tied to the selected reference category. Unsupported WebGL devices show a fallback message; physical device compatibility still needs testing.\n\n## APK
 Use **Actions → Build Android APK**. Open the completed run and download `ChemistryLab-debug-apk`. Extract `app-debug.apk` from the ZIP. Debug build is an educational preview, not a production release.
