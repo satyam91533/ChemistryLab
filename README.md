@@ -1,4 +1,4 @@
-# Chemistry Lab — Android 0.8.0
+# Chemistry Lab — Android 0.8.1
 
 An offline-first chemistry learning studio for Android 6.0 and newer.
 
@@ -12,6 +12,10 @@ An offline-first chemistry learning studio for Android 6.0 and newer.
 - Seven human anatomy/safety cards, six normal physiology chemistry lessons with organ highlights, and a selectable illustrated body model.
 - English/Hindi navigation, periodic table element names and uses, family filters and comparison, virtual lesson text, body anatomy and quiz prompts. Compound names and detailed reference content remain partly English.
 - Offline data-only quiz pack updates, manual import, and optional HTTPS check at launch. Nine lesson-specific practical notebooks are saved locally. See `study-packs/latest.json`.
+
+## 0.8.1 — animated 3D experiment controls
+- Added animated liquid movement, orbiting suspended particles and rising gas bubbles to the WebGL beaker preview.
+- Substance A and B add buttons now update the UI state; changing either selected substance clears the previous run so stale contents cannot be mistaken for the new pair.
 
 ## 0.8.0 — experiment reset and selection safety
 - Added an explicit Empty Beaker control so a learner can reset the visual experiment without leaving the simulator.
