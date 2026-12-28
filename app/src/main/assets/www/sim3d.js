@@ -51,12 +51,14 @@ function draw(m,color,alpha=1,model=I()){gl.bindBuffer(gl.ARRAY_BUFFER,m);gl.ena
 function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),d=Math.min(window.devicePixelRatio||1,1.8);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);gl.viewport(0,0,canvas.width,canvas.height)}}
 function render(){const now=performance.now(),tick=now*0.001,stir=now<stirUntil?1:0;resize();gl.clearColor(.91,.96,.96,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);const P=perspective(.78,canvas.width/canvas.height,.1,30),V=look([Math.sin(rot)*3.5*zoom,1.0+tilt*2,Math.cos(rot)*3.5*zoom]),VP=mul(P,V);gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(VP));
 draw(baseMesh,[.36,.63,.65,1],.8,translate(0,-.93,0));
-draw(glassMesh,[.47,.83,.86,1],.18,translate(0,-.02,0));
-draw(neckMesh,[.65,.9,.91,1],.42,translate(0,.88,0));
 if(addedA||addedB){const height=addedA&&addedB?.63:.42;const tint=thermal>0?[.82,.48,.25,1]:thermal<0?[.28,.56,.82,1]:reaction?(reaction.type==="Precipitation"?[.84,.88,.78,1]:reaction.type==="Oxidation"?[.72,.39,.2,1]:reaction.type==="Gas evolution"?[.4,.8,.78,1]:[.35,.72,.67,1]):[.25,.69,.64,1];draw(liquidMesh,tint,.74,translate(0,-.88+height/2+Math.sin(tick*1.7)*.012,0,1,height+Math.sin(tick*1.7)*.012,1));}
 if(reaction){for(const c of crystals)draw(crystalMesh,[.86,.88,.8,1],.96,translate(c[0],c[1],c[2],c[3],c[3],c[3]));for(let i=0;i<bubbles.length;i++){const b=bubbles[i],y=-.66+((b[1]+.66+tick*(.22+(i%4)*.035+thermal*.12+stir*.16))%1.18);draw(bubbleMesh,[.72,.96,1,1],.72,translate(b[0]+Math.sin(tick*1.8+i)*.018,y,b[2],b[3],b[3],b[3]));}}
 if(addedA){for(let i=0;i<7;i++){const a=i*2.4;draw(sphereMesh,[.42,.77,.95,1],.9,translate(Math.cos(a+tick*(.12+stir*.75))*.43,-.28+Math.sin(a)*.06+Math.sin(tick*1.5+i)*.025,Math.sin(a+tick*(.12+stir*.75))*.43,.10,.10,.10));}}
 if(addedB){for(let i=0;i<7;i++){const a=i*2.4+1;draw(sphereMesh,[.97,.67,.35,1],.92,translate(Math.cos(a-tick*(.1+stir*.65))*.45,-.13+Math.sin(a)*.07+Math.sin(tick*1.35+i)*.022,Math.sin(a-tick*(.1+stir*.65))*.45,.095,.095,.095));}}
+draw(glassMesh,[.38,.72,.76,1],.36,translate(0,-.02,0));
+draw(railMesh,[.28,.61,.66,1],.92,translate(-.72,-.02,0));
+draw(railMesh,[.28,.61,.66,1],.92,translate(.72,-.02,0));
+draw(neckMesh,[.36,.72,.75,1],.88,translate(0,.88,0));
 requestAnimationFrame(render)}
 function setStatus(t){if(status)status.textContent=t}
 function stir(){stirUntil=performance.now()+4500;setStatus("STIRRING · VISUAL MODEL")}
