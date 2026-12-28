@@ -131,10 +131,9 @@ function renderSimulator(){
  a.innerHTML=opts;b.innerHTML=opts;
  a.value=choices.some(x=>x.value===oldA)?oldA:(choices[0]?.value||"");
  b.value=choices.some(x=>x.value===oldB)?oldB:(choices[1]?.value||choices[0]?.value||"");
- byId("simProgress").textContent=simDone.size+" / "+reactionRecords.length;
- byId("simProgressBar").style.width=(simDone.size/reactionRecords.length*100)+"%";
- byId("simLevel").textContent=String(Math.min(8,Math.floor(simDone.size/2)+1)).padStart(2,"0");
- byId("simMissionList").innerHTML=reactionRecords.map((r,i)=>'<button class="mission '+(simDone.has(i)?"completed":"")+'" data-sim-mission="'+i+'"><span class="mission-icon">'+(simDone.has(i)?"✓":"⚗")+'</span><span><b>'+escapeHtml(tr(r.name,r.namesHi))+'</b><small>'+escapeHtml(r.type)+'</small></span><span class="mission-mark">'+(simDone.has(i)?"★":"›")+'</span></button>').join("");
+ if(byId("simProgress"))byId("simProgress").textContent=simDone.size+" / "+reactionRecords.length;
+ if(byId("simProgressBar"))byId("simProgressBar").style.width=(simDone.size/reactionRecords.length*100)+"%";
+ if(byId("simLevel"))byId("simLevel").textContent=String(Math.min(8,Math.floor(simDone.size/2)+1)).padStart(2,"0");
 }
 function runSimulation(){
  if(!window.Chem3D||!window.Chem3D.ready()){
