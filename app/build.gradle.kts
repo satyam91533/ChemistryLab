@@ -11,8 +11,8 @@ android {
         applicationId = "com.chemistrylab.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.8.4"
+        versionCode = 13
+        versionName = "0.8.5"
     }
 
     val path = System.getenv("CHEMLAB_KEYSTORE_PATH")
